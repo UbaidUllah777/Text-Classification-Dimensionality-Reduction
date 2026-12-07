@@ -12,9 +12,18 @@ The project will use hotel review text to predict whether a review is truthful (
 | Logistic Regression | TF-IDF reduced with Truncated SVD |
 | Logistic Regression | Standardized TF-IDF reduced with PCA |
 
-## Phase 1 status
+## Phase 2 status
 
-The notebook contains the environment check, dataset audit, and hotel-level split feasibility assessment. The [requirements and checklist](docs/PROJECT_REQUIREMENTS.md) track the official deliverables and proposed design choices. The [team plan](TEAM_PLAN.md) records assignments, review steps, and handovers.
+The [notebook](Fake_Hotel_Review_Detection.ipynb) contains the raw audit, cleaning, the frozen hotel-disjoint split, training review-length analysis, and sparse TF-IDF features. The [requirements checklist](docs/PROJECT_REQUIREMENTS.md) maps the evidence to the official tasks. The [team plan](TEAM_PLAN.md) lists the selected hotels, exact settings, and baseline handover.
+
+| Phase 2 result | Verified count |
+| --- | --- |
+| Reviews after cleaning | 1,596 total, with 796 truthful and 800 deceptive |
+| Training partition | 1,197 reviews across 15 hotels, with 597 truthful and 600 deceptive |
+| Test partition | 399 reviews across five hotels, with 199 truthful and 200 deceptive |
+| Sparse TF-IDF | 4,454 training vocabulary terms, with matrices of 1,197 × 4,454 and 399 × 4,454 |
+
+ChatGPT's independent static review of Phase 1 passed. Independent execution against the CSV, teammate sign-off, and independent GitHub review of Phase 2 are pending.
 
 ## Dataset
 
@@ -24,7 +33,7 @@ The authors' original v1.4 archive includes a license file specifying Creative C
 
 The CSV identifies all deceptive reviews as Mechanical Turk submissions and all truthful reviews as web reviews. The models may learn differences in writing style tied to how reviews were collected. A hotel-level holdout can test transfer to other hotels in the sample, while performance on other cities, platforms, time periods, or naturally occurring deceptive reviews remains unknown. [Ott et al. (2011)](https://aclanthology.org/P11-1032/) · [Ott et al. (2013)](https://aclanthology.org/N13-1053/)
 
-## Run the Phase 1 notebook
+## Run the notebook
 
 1. Open a terminal at the repository root. The verified setup uses Python 3.13.7 on Windows. Create the virtual environment and install the pinned dependencies.
 
@@ -46,7 +55,7 @@ The CSV identifies all deceptive reviews as Mechanical Turk submissions and all 
 
 2. Create a `data` directory in the repository root. On Kaggle, select **Download** and sign in if prompted. Open the downloaded archive and extract `deceptive-opinion.csv` into `data`. If the download is unavailable, use the group's approved copy. The notebook reads `data/deceptive-opinion.csv` relative to the repository root. [Kaggle download page](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus)
 
-3. From the repository root, compute the CSV's SHA-256 and compare it with the audited value in the [team plan](TEAM_PLAN.md#dataset-and-environment-setup).
+3. From the repository root, compute the CSV's SHA-256 and compare it with the audited value in the [team plan](TEAM_PLAN.md#dataset-and-environment-setup). The notebook also verifies the checksum before loading the CSV.
 
    | System | Command |
    | --- | --- |

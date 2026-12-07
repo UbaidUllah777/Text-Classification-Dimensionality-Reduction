@@ -6,13 +6,13 @@
 
 **Course weight** — 30% of the total grade
 
-The professor approved the Deceptive Opinion Spam Corpus with 1,600 documents in place of the approximate 2,000-document target. The expected sample has 20 Chicago hotels and 400 reviews in each combination of deception label and sentiment. The binary target encodes truthful as 0 and deceptive as 1. Sentiment is used to describe the sample. [Kaggle dataset](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus)
+The professor approved the Deceptive Opinion Spam Corpus with 1,600 documents in place of the approximate 2,000-document target. The raw sample has 20 Chicago hotels and 400 reviews in each combination of deception label and sentiment. The binary target encodes truthful as 0 and deceptive as 1. Sentiment is used to describe the sample. [Kaggle dataset](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus)
 
 ## Official project requirements
 
 | ID | Requirement | Evidence needed for completion |
 | --- | --- | --- |
-| R1 | Load, preprocess, and explore the dataset. Use a 75% training and 25% test split. | Notebook audit, preprocessing explanation, and frozen partition sizes and distributions. Phase 1 covers the audit and split feasibility. |
+| R1 | Load, preprocess, and explore the dataset. Use a 75% training and 25% test split. | Notebook sections on CSV integrity, cleaning, corpus counts, training lengths, and the frozen partition. |
 | R2 | Extract TF-IDF features and explain term importance. Examine vocabulary size and sample features. Visualize the TF-IDF matrix structure. | Observed vocabulary size, representative features, and a labeled matrix visualization with interpretation. |
 | R3 | Train a Multinomial Naive Bayes baseline on TF-IDF. | Fitted baseline and its held-out results. |
 | R4 | Use Truncated SVD to reduce approximately 500–5,000 TF-IDF features to 50–100 components. Visualize explained variance and explain latent semantic relationships. | Observed input and output dimensions, explained variance visualization, and interpretation of example latent relationships. |
@@ -29,24 +29,27 @@ The professor approved the Deceptive Opinion Spam Corpus with 1,600 documents in
 | --- | ---: | --- |
 | Code quality | 12 | Readable, maintainable, reproducible Python and consistent evaluation across the three pipelines. |
 | Explanations, depth, and graphs | 12 | Markdown answers grounded in computed results and labeled, interpreted figures. |
-| Presentation | 6 | Clear notebook structure, saved outputs, readable comparisons, participant names, setup instructions, and repository access. |
+| Presentation | 6 | Clarity, organization, and delivery during the in-class presentation. The notebook, figures, and repository support the presentation. |
 | **Total** | **30** | |
 
-## Technical standards from the project brief
+## Additional Group 2 technical standards
+
+The official task list and grading criteria are above. These team standards guide how Group 2 verifies and implements that work.
 
 - Write readable Python, use relative paths, and use `random_state=42` wherever an operation accepts and needs a random seed.
 - Use review text as the sole predictive input. Use label values as the target and hotel, source, fold (if available), and sentiment only for audit or split design.
 - Check for missing or blank text, exact and normalized review duplicates, and conflicting targets before partitioning. Preserve negations and other meaningful language. Review any stop-word policy before using it.
-- Investigate hotel-disjoint 75/25 feasibility with 15 training hotels and 5 test hotels before choosing a split. Use identical training and test documents for all models. Fit the vocabulary, IDF, scaling, SVD, PCA, and classifiers on training data only. Use training-only validation for any parameter decisions and evaluate on the frozen test set after these decisions.
-- Use dense conversion only in the standardized PCA pipeline where needed. Keep both Logistic Regression configurations identical and use the same component count for SVD and PCA.
+- Use the frozen hotel-disjoint partition with 15 training hotels and 5 test hotels across all models. Fit the vocabulary, IDF, scaling, SVD, PCA, and classifiers on training data only. If cross-validation is used, group by hotel and fit learned preprocessing inside each training fold. Evaluate on the frozen test set after all settings are agreed.
+- Keep complete TF-IDF matrices sparse except for standardized PCA where needed. A small labeled slice can be made dense for the TF-IDF heatmap. Keep both Logistic Regression configurations identical and use the same component count for SVD and PCA.
 - Report classifier training time separately from preprocessing and feature transformations. Use measured results in the final markdown analysis and cite the dataset and original papers. Record group contributions only when verified.
 - Explain collection bias and generalization limits. Verify dataset licensing before any raw data commit. Keep student IDs out of public repository files unless explicitly authorized. Keep the deliverable focused on the notebook and specified artifacts.
 
-## Proposed implementation choices
+## Group 2 implementation decisions
 
-- Use a 15-hotel training set and a 5-hotel test set, subject to group review. The raw CSV contains 80 reviews per hotel, with 20 in each category. A 15/5 split would yield 1,200/400 documents and 300/100 in each category. All four duplicate pairs are within a single hotel, so exact or normalized duplicate text need not cross the partitions. Review duplicate handling and recheck document counts before freezing the split.
-- Set the TF-IDF feature cap to about 5,000. Start with 100 components for both SVD and PCA if the training matrix dimensions and the effective vocabulary support it. Use the observed feature count in the report.
-- Use Unicode NFKC normalization, case folding, and whitespace collapsing for the duplicate audit. Review feature preprocessing and the final duplicate policy before training.
+- Verify the approved CSV by SHA-256 and validate its schema and value domains. Use Unicode NFKC, case folding, and collapsed whitespace for duplicate matching. Keep the first occurrence in CSV order and preserve its original row ID and text. Cleaning removed four repetitions, leaving 1,596 reviews.
+- The notebook selected 15 training hotels with 1,197 reviews and five test hotels with 399 reviews by enumerating eligible hotel combinations and using seed 42. Both partitions cover all four categories. Hotel, row ID, and exact and normalized text overlap are zero.
+- Phase 2 uses training-fitted L2-normalized TF-IDF over lowercase unigrams, with contractions retained, no stop list, minimum document frequency of two, and a feature cap of 5,000. The observed 4,454 terms produce sparse matrices of 1,197 × 4,454 for training and 399 × 4,454 for testing.
+- For later phases, start with a proposed 100 components for both SVD and PCA if supported by the relevant training matrix. The proposed common Logistic Regression settings are `solver="lbfgs"`, `C=1.0`, and `max_iter=1000`, pending contributor agreement.
 - Use a consistent truthful/deceptive class order, a shared color scale for the comparison panels, and deceptive (1) as the positive class. Use each class's recall to explain which is harder to predict.
 - Use the papers and the observed source-by-label counts to discuss collection bias. The deceptive class comes from Mechanical Turk and the truthful class from review websites in this corpus. An evaluation within Chicago does not establish performance on other markets, sources, or naturally occurring fake reviews. [Ott et al. (2011)](https://aclanthology.org/P11-1032/) · [Ott et al. (2013)](https://aclanthology.org/N13-1053/)
 
@@ -60,6 +63,16 @@ The professor approved the Deceptive Opinion Spam Corpus with 1,600 documents in
 - [x] P4. Verified the upstream corpus license and recorded the source and Kaggle metadata status below.
 - [x] P5. Documented the project scope, rubric, participant names, dataset sources, and setup commands.
 - [x] P6. Executed and saved all six code cells with the schema, data-quality checks, category and hotel counts, and split feasibility.
+- [x] ChatGPT independently inspected the six published Phase 1 files and saved outputs at `866a5eb2229782fa5cef1880e2b462add9ed280f`. The static code review passed.
+- [ ] Independent execution against the approved CSV and teammate sign-off.
+
+### Phase 2 — Ubaid Ullah
+
+- [x] R1. Verify CSV integrity, clean normalized duplicates, and validate target values and retained original row IDs.
+- [x] R1. Compare raw and cleaned counts, audit collection bias, and describe training review lengths with tables and labeled plots.
+- [x] R1. Freeze the exact 75/25 hotel-disjoint split and verify all partition and overlap assertions.
+- [x] R2. Fit TF-IDF on training text, transform both partitions, and report vocabulary, matrix structure, sparse statistics, feature examples, and timings.
+- [ ] Independent GitHub review of Phase 2 before the baseline handover.
 
 ### Final deliverables
 

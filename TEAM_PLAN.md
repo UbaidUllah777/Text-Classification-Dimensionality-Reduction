@@ -12,7 +12,7 @@ The [official requirements and deliverables](docs/PROJECT_REQUIREMENTS.md) defin
 | --- | ---: |
 | Code quality | 12 |
 | Explanations, depth, and graphs | 12 |
-| Presentation | 6 |
+| Presentation clarity, organization, and delivery during the in-class presentation | 6 |
 | **Total** | **30** |
 
 ## Team responsibilities
@@ -29,8 +29,8 @@ The [official requirements and deliverables](docs/PROJECT_REQUIREMENTS.md) defin
 
 | Order | Work | Dependency and handover |
 | --- | --- | --- |
-| 1 | **Phase 1 independent review.** Reproduce the notebook audit, check the environment and data safeguards, and record the review results. | Ubaid owns the review branch. A teammate verifies the outputs and the group reviews the proposed duplicate policy. |
-| 2 | **Ubaid — data preparation and TF-IDF.** Verify cleaned split feasibility, freeze the shared partition and preprocessing choices, and produce the TF-IDF matrices. | Starts after Phase 1 review. The approved data and TF-IDF changes go into `main` before the baseline starts. |
+| 1 | **Phase 1 review.** ChatGPT's static review of the six published files and saved outputs passed. | Independent CSV execution and teammate sign-off are pending. |
+| 2 | **Ubaid — data preparation and TF-IDF.** Cleaning, EDA, the exact hotel-disjoint split, and shared TF-IDF matrices are implemented and locally verified. | Independent GitHub review of Phase 2 is pending. Approved changes go into `main` before the baseline starts. |
 | 3 | **Sukhchain — baseline and evaluation.** Build Multinomial Naive Bayes and the shared metrics, confusion matrix, and timing outputs. | Starts from `main` after Ubaid's handover. The baseline and evaluation interface go into `main` before the SVD work starts. |
 | 4 | **Ved — Truncated SVD and Logistic Regression.** Produce the variance and semantic analyses and prepare the baseline comparison. | Starts from `main` after Sukhchain's handover. Record the approved component count and Logistic Regression configuration for PCA. |
 | 5 | **Koushik — standardized PCA and comparison.** Complete the PCA pipeline and assemble the variance, metrics, timing, and confusion matrix comparisons. | Starts from `main` after Ved's handover. Reuse the shared split, evaluation interface, and approved Logistic Regression configuration. |
@@ -43,17 +43,18 @@ The [official requirements and deliverables](docs/PROJECT_REQUIREMENTS.md) defin
 3. Before requesting a pull request review, rerun the affected cells, inspect the proposed files and saved outputs, and update the task checklist and handover log. Open the PR against `main` under the contributor's own account. Include the requirement IDs, test results, and any decisions still pending.
 4. A teammate other than the author reproduces the relevant checks and records the results in the PR. Resolve review feedback before approval. Record the actual commit SHA and PR link in the handover log when they become available. Merge only after approval, then hand over the approved `main` to the next contributor.
 
-The five live GitHub branches are `main` and the four contributor branches listed above, including `sukhchain/naive-bayes`. Phase 1 code review is pending on `ubaid/data-tfidf`.
+The five live GitHub branches are `main` and the four contributor branches listed above, including `sukhchain/naive-bayes`. Review Ubaid's work on `ubaid/data-tfidf`.
 
 ## Individual task checklists
 
 ### Ubaid Ullah
 
 - [x] Phase 1 environment, ignored raw dataset, audit notebook, and setup documentation are ready for review. See the handover log for preparation and verification details (R1, D6).
-- [ ] Reproduce the Phase 1 findings with a teammate and agree on how to handle exact duplicates, normalized matches, and any conflicting targets (R1).
-- [ ] Perform exploratory and descriptive statistical analysis, including category and hotel distributions and collection bias. Explain how preprocessing preserves negations (R1).
-- [ ] Verify the exact 75/25 hotel-disjoint split on the proposed cleaned dataset. Record the method and audit the final partition before handing off stable row IDs and aligned targets (R1).
-- [ ] Fit TF-IDF on training text, transform the test documents with the same vocabulary and IDF, explain term importance, report the vocabulary size and sample features, and visualize the sparse matrix structure (R2).
+- [x] Verify the approved CSV's SHA-256, schema, label and sentiment values, and data integrity. Remove four normalized repetitions and preserve the first occurrence, its original text, and its row ID (R1).
+- [x] Compare corpus counts across labels, sentiments, hotels, and sources. Describe training review lengths, collection bias, and how preprocessing preserves negations (R1).
+- [x] Freeze the exact 75/25 hotel-disjoint split and verify its counts, category coverage, zero overlap, and aligned row IDs and targets (R1).
+- [x] Fit TF-IDF on training text and transform both partitions. Report sparsity, vocabulary, feature weights, and timings. Explain TF-IDF and visualize the sparse structure, the sample heatmap, and mean weights (R2).
+- [ ] Record independent notebook execution against the CSV, teammate sign-off, and independent Phase 2 GitHub review (R1–R2).
 
 ### Sukhchain Singh
 
@@ -75,29 +76,43 @@ The five live GitHub branches are `main` and the four contributor branches liste
 
 ## Phase 1 progress and audit
 
-Phase 1 environment setup, dataset placement, documentation, and the initial notebook audit are complete. The saved outputs in [Fake_Hotel_Review_Detection.ipynb](Fake_Hotel_Review_Detection.ipynb) record the following results. Independent GitHub code review and sign-off are pending.
+Phase 1 environment setup, dataset placement, documentation, and the initial audit are complete. ChatGPT independently inspected all six GitHub files and the saved notebook outputs at `866a5eb2229782fa5cef1880e2b462add9ed280f`. The static review passed. Independent execution against the approved CSV and teammate sign-off are pending. The [notebook](Fake_Hotel_Review_Detection.ipynb) retains the raw audit.
 
 | Check | Observed Phase 1 result | Group review |
 | --- | --- | --- |
 | Schema | 1,600 rows × 5 columns. `deceptive`, `hotel`, `polarity`, `source`, and `text` loaded as strings. | Reproduce |
 | Labels and sentiment | 800 truthful and 800 deceptive. 800 positive and 800 negative. 400 in each label–sentiment combination. | Reproduce |
 | Missing or empty fields | Zero missing values across all columns and zero whitespace-only reviews. | Reproduce |
-| Duplicate and label audit | Both exact and normalized checks found four duplicate pairs. Eight rows are involved, with four redundant occurrences. Every pair is truthful-negative and occurs within one hotel. Zero conflicting deception labels. | Reproduce and review cleaning proposal |
+| Duplicate and label audit | Both exact and normalized checks found four duplicate pairs. Eight rows are involved, with four redundant occurrences. Every pair is truthful-negative and occurs within one hotel. Zero conflicting deception labels. | Reproduce against the approved CSV |
 | Hotel distribution and raw split | 20 hotels with 80 reviews each, including 20 from each label–sentiment category. Any 15/5 hotel split on the raw file would yield 1,200/400 reviews and 300/100 per category. | Reproduce |
 | Collection bias | All 800 deceptive reviews are from Mechanical Turk. Truthful reviews are split between TripAdvisor (400 positive) and other web collection (400 negative in the CSV's `Web` category). | Review the implications for generalization |
 
-### Duplicate proposal and pending split decision
+## Phase 2 results and shared partition
 
-- Preserve the raw CSV byte for byte. The proposal is to retain one occurrence of each duplicate pair in the derived working data, removing four redundant occurrences. The resulting 1,596 reviews would contain 796 truthful and 800 deceptive reviews. This cleaning step is pending.
-- The target on the proposed cleaned dataset is 1,197 training and 399 testing documents. Before freezing the split, verify whether 15 training hotels and 5 test hotels can meet those exact totals and retain all four label–sentiment categories in each partition. Record the distribution and agree on the methodology if the exact constraints cannot be met.
-- Select the holdout using hotel groups, document counts, and label–sentiment coverage. Keep the same frozen row IDs and labels for all three models. Use only training data for model settings and validation. Withhold test scores from split selection and all parameter decisions.
+Cleaning retained the first original CSV occurrence per Unicode NFKC, case-folded, whitespace-collapsed text key. It removed one occurrence from Affinia, one from Monaco, and two from Omni. The raw CSV stays intact. The cleaned dataset contains 1,596 reviews, with 796 truthful and 800 deceptive, and 800 positive and 796 negative. All remaining texts and normalized keys are unique and nonblank, with zero missing fields or conflicting labels.
+
+The notebook sorted hotel identifiers and enumerated the 4,760 five-hotel combinations with an exact 399-document holdout and all four categories present in both partitions. NumPy's seeded generator selected one from that stable list using seed 42. It used only category counts and hotel membership. The frozen row assignment digest is `9e0f942a07fde71ec024733ea5a4942e8d80fccc4a21c9f02ccf90df2f9f5147`.
+
+| Partition | Hotels | Reviews | Truthful (0) | Deceptive (1) |
+| --- | --- | ---: | ---: | ---: |
+| Train (75%) | Amalfi, Ambassador, Conrad, Fairmont, Hardrock, Homewood, Hyatt, Intercontinental, Knickerbocker, Monaco, Omni, Palmer, Sheraton, Sofitel, Swissotel | 1,197 | 597 | 600 |
+| Test (25%) | Affinia, Allegro, Hilton, James, Talbott | 399 | 199 | 200 |
+
+The notebook verifies zero hotel, row ID, exact text, or normalized text overlap. Both partitions preserve the original CSV order, and every cleaned row appears once. The training medians are 126 words for both classes and 698 characters for truthful reviews versus 688.5 for deceptive reviews. The observed length distributions overlap.
+
+TF-IDF uses lowercase unigrams with apostrophes retained within contractions, no stop-word filter, `min_df=2`, `max_features=5000`, smoothed IDF, and L2 normalization. The observed training vocabulary has 4,454 terms. Both matrices are sparse, finite, and nonnegative.
+
+| Matrix | Shape | Nonzero values | Sparsity | All-zero rows |
+| --- | --- | ---: | ---: | ---: |
+| `X_train_tfidf` | 1,197 × 4,454 | 108,086 | 97.973% | 0 |
+| `X_test_tfidf` | 399 × 4,454 | 35,750 | 97.988% | 0 |
 
 ## Technical decisions and reproducibility
 
 - Use relative paths and `random_state=42` where the operation supports and needs a seed. Keep the raw CSV local. For duplicate auditing, Phase 1 uses Unicode NFKC, case folding, and collapsed whitespace.
 - Use review text as the sole feature input. Use deception labels as targets and hotel, sentiment, source, or fold metadata only for the audit or partition design. Preserve negations. Review any stop-word policy before applying it.
-- Fit TF-IDF vocabulary and IDF, standardization, SVD, PCA, and classifiers on training data only. Use training-only validation for any selection, respecting hotel groups. Freeze preprocessing and classifier settings before running the final held-out comparison.
-- Start with a proposed maximum of about 5,000 TF-IDF features and 100 components for both SVD and PCA, subject to verified training dimensions. Keep TF-IDF sparse for Naive Bayes and SVD. Densify for standardized PCA where needed. Share one Logistic Regression configuration across both reduced pipelines.
+- Fit TF-IDF vocabulary and IDF, standardization, SVD, PCA, and classifiers on training data only. If cross-validation is used, group by hotel and fit each learned transformation within the corresponding training fold. Agree on settings before the final held-out evaluation.
+- Keep full TF-IDF matrices sparse for Naive Bayes and SVD. Convert only the small heatmap slice or the standardized PCA inputs where needed. Propose 100 components for both reductions, subject to feasibility. Propose the same Logistic Regression settings for both reduced pipelines, with `solver="lbfgs"`, `C=1.0`, and `max_iter=1000`, pending contributor agreement.
 - Record vocabulary size, feature matrix shapes, actual component counts, and the environment used. Compare classifier fit times under the same execution conditions. Record feature extraction, scaling, and reduction times separately.
 - Interpret collection bias and scope in the final notebook. Differences between crowdsourced and web reviews may drive performance. Evaluation on these Chicago hotels leaves performance on other markets, platforms, time periods, and naturally occurring fake reviews unverified.
 
@@ -105,16 +120,20 @@ Phase 1 environment setup, dataset placement, documentation, and the initial not
 
 | Item | Convention |
 | --- | --- |
-| Dataset and partitions | `reviews` for the raw loaded table, `reviews_clean` for the proposed working table, and `train_indices` and `test_indices` for stable row IDs from the original CSV |
+| Dataset and partitions | `reviews` for the raw loaded table, `reviews_clean` for the cleaned table, `split_assignments` for the row-to-partition mapping, and `train_indices` and `test_indices` for the original row IDs in CSV order |
 | Text and targets | `X_train_text`, `X_test_text`, `y_train`, and `y_test`, aligned in the same row order for all three models |
-| Feature matrices | `X_train_tfidf` and `X_test_tfidf`. Use the same pattern with `_svd` and `_pca` for the reduced representations. |
+| Feature matrices | `tfidf_vectorizer`, `feature_names`, `X_train_tfidf`, and `X_test_tfidf`. Use the same matrix naming pattern with `_svd` and `_pca` for the reduced representations. |
 | Predictions and results | `y_pred_nb`, `y_pred_svd`, and `y_pred_pca`. Store accuracy, precision, recall, F1, confusion matrix counts, and fit time for each model. |
 | Class order and plots | Truthful (0) first, deceptive (1) second. Treat deceptive as the positive class. Use `confusion_matrix(y_test, y_pred, labels=[0, 1])` with **True Label** on rows and **Predicted Label** on columns. The cells are TN/FP on the first row and FN/TP on the second. Use a common scale for the comparison plot. |
 | Error and timing interpretation | Report metrics and counts from the same predictions. Use class-specific recall and the corresponding error counts to explain the harder class. Report classifier fit and preprocessing/feature transformation separately in seconds. |
 
+### Handover to Sukhchain
+
+After independent Phase 2 review and integration into approved `main`, synchronize `sukhchain/naive-bayes` with that branch and run the notebook from a fresh kernel. Confirm the frozen assignment digest, labels, and matrix shapes before using `X_train_tfidf` with `y_train`. Keep `X_test_tfidf` and `y_test` for the final evaluation after model settings are agreed. For any tuning, use grouped training-fold validation with fold-fitted TF-IDF. Prepare shared evaluation for positive class 1 and confusion matrix order `[0, 1]`. Report classifier fit time separately from the vectorizer fit and transform times already recorded.
+
 ## Dataset and environment setup
 
-Follow the [README setup commands](README.md#run-the-phase-1-notebook) from the repository root. The verified environment uses Python 3.13.7 on Windows, a local `.venv`, and the pinned [requirements](requirements.txt). Install the dependencies, run `pip check`, and execute the notebook with the virtual environment's Python.
+Follow the [README setup commands](README.md#run-the-notebook) from the repository root. The verified environment uses Python 3.13.7 on Windows, a local `.venv`, and the pinned [requirements](requirements.txt). Install the dependencies, run `pip check`, and execute the notebook with the virtual environment's Python.
 
 Select **Download** on Kaggle and extract `deceptive-opinion.csv` to `data/deceptive-opinion.csv`. Anonymous download checks returned HTTP 404 during review preparation. If the signed-in download is unavailable, use the group's approved copy. The audited CSV's SHA-256 is `e98f9f9497fb9e056b7f5870b2fd551e706dcca8de3fd8269f9f1f0de71e3a77`. Keep the raw CSV, virtual environment, credentials, and local generated files out of Git. Upstream licensing and Kaggle metadata status are documented with the official requirements. [Kaggle download page](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus)
 
@@ -124,7 +143,8 @@ Before handing over work, each contributor adds or updates their entry with the 
 
 | Date | Contributor | Completed tasks | Remaining tasks | Branch | Commit SHA | PR link | Verification results | Known issues |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-07 | Codex (assisted review preparation) | Prepared the review branch, team plan, and dataset download and checksum instructions. | Independent GitHub code review, duplicate-policy decision, and cleaned split feasibility check. | `ubaid/data-tfidf` | See the Git commit containing this entry | Pending | Verified all five live branch names, including `sukhchain/naive-bayes`. All six notebook cells reproduced their saved outputs in a fresh kernel. `pip check` passed. | Anonymous Kaggle download returned HTTP 404. Kaggle-specific license metadata remains unverified. |
+| 2026-12-07 | Codex (assisted Phase 1 preparation) | Prepared the review branch, team plan, and dataset download and checksum instructions. | Independent CSV execution and teammate sign-off. | `ubaid/data-tfidf` | `866a5eb2229782fa5cef1880e2b462add9ed280f` | Pending | Local notebook reproduction and `pip check` passed. ChatGPT's independent static review of the published files passed. | Anonymous Kaggle download returned HTTP 404. Kaggle-specific license metadata remains unverified. |
+| 2026-12-07 | Ubaid Ullah's assignment (Codex-assisted implementation) | Verified CSV, cleaned the dataset, froze and audited the split, performed EDA, and produced sparse TF-IDF and its handover. | Independent GitHub review, independent CSV execution, and teammate sign-off. | `ubaid/data-tfidf` | `d226978048eedcef0abb2081ff1b31b877660fae` | Pending | All 21 code cells and six figures reproduced locally in a fresh kernel. The numerical assertions passed. | Collection source and deception label are associated. Timings are machine-dependent. |
 
 ### Optional ChatGPT references
 
