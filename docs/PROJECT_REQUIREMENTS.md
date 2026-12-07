@@ -48,7 +48,7 @@ The official task list and grading criteria are above. These team standards guid
 
 - Verify the approved CSV by SHA-256 and validate its schema and value domains. Use Unicode NFKC, case folding, and collapsed whitespace for duplicate matching. Keep the first occurrence in CSV order and preserve its original row ID and text. Cleaning removed four repetitions, leaving 1,596 reviews.
 - The notebook selected 15 training hotels with 1,197 reviews and five test hotels with 399 reviews by enumerating eligible hotel combinations and using seed 42. Both partitions cover all four categories. Hotel, row ID, and exact and normalized text overlap are zero.
-- Phase 2 uses training-fitted L2-normalized TF-IDF over lowercase unigrams, with contractions retained, no stop list, minimum document frequency of two, and a feature cap of 5,000. The observed 4,454 terms produce sparse matrices of 1,197 × 4,454 for training and 399 × 4,454 for testing.
+- Phase 2 uses training-fitted L2-normalized TF-IDF over lowercase unigrams, with straight and curly apostrophes retained inside contractions, no stop list, minimum document frequency of two, and a feature cap of 5,000. The corrected tokenizer yields 4,454 terms and sparse matrices of 1,197 × 4,454 for training and 399 × 4,454 for testing.
 - For later phases, start with a proposed 100 components for both SVD and PCA if supported by the relevant training matrix. The proposed common Logistic Regression settings are `solver="lbfgs"`, `C=1.0`, and `max_iter=1000`, pending contributor agreement.
 - Use a consistent truthful/deceptive class order, a shared color scale for the comparison panels, and deceptive (1) as the positive class. Use each class's recall to explain which is harder to predict.
 - Use the papers and the observed source-by-label counts to discuss collection bias. The deceptive class comes from Mechanical Turk and the truthful class from review websites in this corpus. An evaluation within Chicago does not establish performance on other markets, sources, or naturally occurring fake reviews. [Ott et al. (2011)](https://aclanthology.org/P11-1032/) · [Ott et al. (2013)](https://aclanthology.org/N13-1053/)
@@ -72,7 +72,8 @@ The official task list and grading criteria are above. These team standards guid
 - [x] R1. Compare raw and cleaned counts, audit collection bias, and describe training review lengths with tables and labeled plots.
 - [x] R1. Freeze the exact 75/25 hotel-disjoint split and verify all partition and overlap assertions.
 - [x] R2. Fit TF-IDF on training text, transform both partitions, and report vocabulary, matrix structure, sparse statistics, feature examples, and timings.
-- [ ] Independent GitHub review of Phase 2 before the baseline handover.
+- [x] Address the Phase 2 static review finding by correcting curly-apostrophe tokenization and rerunning the assertions.
+- [ ] Final independent verification, teammate reproduction and sign-off, and integration before the baseline handover.
 
 ### Final deliverables
 

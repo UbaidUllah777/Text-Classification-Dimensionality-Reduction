@@ -30,7 +30,7 @@ The [official requirements and deliverables](docs/PROJECT_REQUIREMENTS.md) defin
 | Order | Work | Dependency and handover |
 | --- | --- | --- |
 | 1 | **Phase 1 review.** ChatGPT's static review of the six published files and saved outputs passed. | Independent CSV execution and teammate sign-off are pending. |
-| 2 | **Ubaid — data preparation and TF-IDF.** Cleaning, EDA, the exact hotel-disjoint split, and shared TF-IDF matrices are implemented and locally verified. | Independent GitHub review of Phase 2 is pending. Approved changes go into `main` before the baseline starts. |
+| 2 | **Ubaid — data preparation and TF-IDF.** Cleaning, EDA, the exact hotel-disjoint split, and shared TF-IDF matrices are implemented and locally verified. | Static review identified a tokenizer issue that was corrected locally. Final verification, teammate reproduction and sign-off, and integration into `main` are pending. |
 | 3 | **Sukhchain — baseline and evaluation.** Build Multinomial Naive Bayes and the shared metrics, confusion matrix, and timing outputs. | Starts from `main` after Ubaid's handover. The baseline and evaluation interface go into `main` before the SVD work starts. |
 | 4 | **Ved — Truncated SVD and Logistic Regression.** Produce the variance and semantic analyses and prepare the baseline comparison. | Starts from `main` after Sukhchain's handover. Record the approved component count and Logistic Regression configuration for PCA. |
 | 5 | **Koushik — standardized PCA and comparison.** Complete the PCA pipeline and assemble the variance, metrics, timing, and confusion matrix comparisons. | Starts from `main` after Ved's handover. Reuse the shared split, evaluation interface, and approved Logistic Regression configuration. |
@@ -54,7 +54,8 @@ The five live GitHub branches are `main` and the four contributor branches liste
 - [x] Compare corpus counts across labels, sentiments, hotels, and sources. Describe training review lengths, collection bias, and how preprocessing preserves negations (R1).
 - [x] Freeze the exact 75/25 hotel-disjoint split and verify its counts, category coverage, zero overlap, and aligned row IDs and targets (R1).
 - [x] Fit TF-IDF on training text and transform both partitions. Report sparsity, vocabulary, feature weights, and timings. Explain TF-IDF and visualize the sparse structure, the sample heatmap, and mean weights (R2).
-- [ ] Record independent notebook execution against the CSV, teammate sign-off, and independent Phase 2 GitHub review (R1–R2).
+- [x] Address the Phase 2 static review finding on curly apostrophes and verify the refreshed outputs locally (R2).
+- [ ] Record final independent verification, teammate execution against the CSV, sign-off, and integration (R1–R2).
 
 ### Sukhchain Singh
 
@@ -89,6 +90,8 @@ Phase 1 environment setup, dataset placement, documentation, and the initial aud
 
 ## Phase 2 results and shared partition
 
+ChatGPT's independent static review of `15190ed42046ede1a70772adc1d90d3388eb361e` checked all 21 code cells, six saved figures, documentation, and the frozen partition. The cleaning, EDA, split, training-only TF-IDF methodology, and figures passed. The review found that the token pattern accepted a question mark in place of a curly apostrophe. The local correction uses `\u2019`, tests both apostrophe forms and question-mark separation, and refreshes the saved outputs. Final verification of the correction and independent execution remain pending.
+
 Cleaning retained the first original CSV occurrence per Unicode NFKC, case-folded, whitespace-collapsed text key. It removed one occurrence from Affinia, one from Monaco, and two from Omni. The raw CSV stays intact. The cleaned dataset contains 1,596 reviews, with 796 truthful and 800 deceptive, and 800 positive and 796 negative. All remaining texts and normalized keys are unique and nonblank, with zero missing fields or conflicting labels.
 
 The notebook sorted hotel identifiers and enumerated the 4,760 five-hotel combinations with an exact 399-document holdout and all four categories present in both partitions. NumPy's seeded generator selected one from that stable list using seed 42. It used only category counts and hotel membership. The frozen row assignment digest is `9e0f942a07fde71ec024733ea5a4942e8d80fccc4a21c9f02ccf90df2f9f5147`.
@@ -105,7 +108,7 @@ TF-IDF uses lowercase unigrams with apostrophes retained within contractions, no
 | Matrix | Shape | Nonzero values | Sparsity | All-zero rows |
 | --- | --- | ---: | ---: | ---: |
 | `X_train_tfidf` | 1,197 × 4,454 | 108,086 | 97.973% | 0 |
-| `X_test_tfidf` | 399 × 4,454 | 35,750 | 97.988% | 0 |
+| `X_test_tfidf` | 399 × 4,454 | 35,752 | 97.988% | 0 |
 
 ## Technical decisions and reproducibility
 
@@ -129,7 +132,7 @@ TF-IDF uses lowercase unigrams with apostrophes retained within contractions, no
 
 ### Handover to Sukhchain
 
-After independent Phase 2 review and integration into approved `main`, synchronize `sukhchain/naive-bayes` with that branch and run the notebook from a fresh kernel. Confirm the frozen assignment digest, labels, and matrix shapes before using `X_train_tfidf` with `y_train`. Keep `X_test_tfidf` and `y_test` for the final evaluation after model settings are agreed. For any tuning, use grouped training-fold validation with fold-fitted TF-IDF. Prepare shared evaluation for positive class 1 and confusion matrix order `[0, 1]`. Report classifier fit time separately from the vectorizer fit and transform times already recorded.
+After final Phase 2 verification and integration into approved `main`, synchronize `sukhchain/naive-bayes` with that branch and run the notebook from a fresh kernel. Confirm the frozen assignment digest, labels, and matrix shapes before using `X_train_tfidf` with `y_train`. Keep `X_test_tfidf` and `y_test` for the final evaluation after model settings are agreed. For any tuning, use grouped training-fold validation with fold-fitted TF-IDF. Prepare shared evaluation for positive class 1 and confusion matrix order `[0, 1]`. Report classifier fit time separately from the vectorizer fit and transform times already recorded.
 
 ## Dataset and environment setup
 
@@ -144,7 +147,7 @@ Before handing over work, each contributor adds or updates their entry with the 
 | Date | Contributor | Completed tasks | Remaining tasks | Branch | Commit SHA | PR link | Verification results | Known issues |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-07 | Codex (assisted Phase 1 preparation) | Prepared the review branch, team plan, and dataset download and checksum instructions. | Independent CSV execution and teammate sign-off. | `ubaid/data-tfidf` | `866a5eb2229782fa5cef1880e2b462add9ed280f` | Pending | Local notebook reproduction and `pip check` passed. ChatGPT's independent static review of the published files passed. | Anonymous Kaggle download returned HTTP 404. Kaggle-specific license metadata remains unverified. |
-| 2026-12-07 | Ubaid Ullah's assignment (Codex-assisted implementation) | Verified CSV, cleaned the dataset, froze and audited the split, performed EDA, and produced sparse TF-IDF and its handover. | Independent GitHub review, independent CSV execution, and teammate sign-off. | `ubaid/data-tfidf` | `d226978048eedcef0abb2081ff1b31b877660fae` | Pending | All 21 code cells and six figures reproduced locally in a fresh kernel. The numerical assertions passed. | Collection source and deception label are associated. Timings are machine-dependent. |
+| 2026-12-07 | Ubaid Ullah's assignment (Codex-assisted implementation) | Verified CSV, cleaned the dataset, froze and audited the split, performed EDA, and produced sparse TF-IDF and its handover. | Final verification of the tokenizer correction, independent CSV execution, teammate sign-off, and integration. | `ubaid/data-tfidf` | `d226978048eedcef0abb2081ff1b31b877660fae` | Pending | ChatGPT's Phase 2 static review identified the tokenizer issue. The corrected notebook was rerun locally. | Collection source and deception label are associated. Timings are machine-dependent. |
 
 ### Optional ChatGPT references
 

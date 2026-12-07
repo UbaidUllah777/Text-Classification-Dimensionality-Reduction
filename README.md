@@ -23,7 +23,7 @@ The [notebook](Fake_Hotel_Review_Detection.ipynb) contains the raw audit, cleani
 | Test partition | 399 reviews across five hotels, with 199 truthful and 200 deceptive |
 | Sparse TF-IDF | 4,454 training vocabulary terms, with matrices of 1,197 × 4,454 and 399 × 4,454 |
 
-ChatGPT's independent static review of Phase 1 passed. Independent execution against the CSV, teammate sign-off, and independent GitHub review of Phase 2 are pending.
+ChatGPT's independent Phase 1 static review passed. The Phase 2 static review passed the audit, split, training-only TF-IDF methodology, and figures. It identified a contraction-tokenization bug. The notebook now uses an explicit Unicode escape for curly apostrophes and verifies that question marks separate words. The figures and results were regenerated locally. Final review of the correction, teammate reproduction and sign-off, and integration are pending.
 
 ## Dataset
 
