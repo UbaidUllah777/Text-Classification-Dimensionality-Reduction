@@ -119,6 +119,19 @@ TF-IDF uses lowercase unigrams with apostrophes retained within contractions, no
 - Record vocabulary size, feature matrix shapes, actual component counts, and the environment used. Compare classifier fit times under the same execution conditions. Record feature extraction, scaling, and reduction times separately.
 - Interpret collection bias and scope in the final notebook. Differences between crowdsourced and web reviews may drive performance. Evaluation on these Chicago hotels leaves performance on other markets, platforms, time periods, and naturally occurring fake reviews unverified.
 
+### Final model configuration agreement
+
+**December 7, 2026.** Sukhchain Singh reported that the group confirmed the configurations below before final held-out evaluation. This agreement resolves the provisional settings above.
+
+| Pipeline | Agreed settings |
+| --- | --- |
+| Multinomial Naive Bayes | `alpha=1.0`, `fit_prior=True` |
+| Truncated SVD | `n_components=100`, `random_state=42` |
+| Standardized PCA | `StandardScaler` before PCA, with PCA set to `n_components=100` and `random_state=42` |
+| Logistic Regression for both reduced representations | `solver="lbfgs"`, `C=1.0`, `max_iter=1000` |
+
+Remaining estimator parameters retain the defaults of the pinned dependency versions unless the project plan already specifies them. Fit all learned preprocessing, dimensionality reduction, and classifiers exclusively on training data. Koushik will use an appropriate dense representation and handle memory use when standardizing inputs for PCA. All classifiers will use the same frozen 75/25 partition with deceptive (`1`) as the positive class. Model settings must be selected independently of held-out results. Document and justify any later necessary technical deviation independently of test performance.
+
 ### Shared names and evaluation conventions
 
 | Item | Convention |
