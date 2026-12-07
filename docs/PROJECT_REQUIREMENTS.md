@@ -1,0 +1,90 @@
+# Text Classification with Dimensionality Reduction
+
+**Selected topic** — Fake Hotel Review Detection Using TF-IDF, SVD and PCA
+
+**Conestoga College, Group 2** — Ubaid Ullah, Sukhchain Singh, Ved Vishal Patel, and Koushik Balne
+
+**Course weight** — 30% of the total grade
+
+The professor approved the Deceptive Opinion Spam Corpus with 1,600 documents in place of the approximate 2,000-document target. The raw sample has 20 Chicago hotels and 400 reviews in each combination of deception label and sentiment. The binary target encodes truthful as 0 and deceptive as 1. Sentiment is used to describe the sample. [Kaggle dataset](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus)
+
+## Official project requirements
+
+| ID | Requirement | Evidence needed for completion |
+| --- | --- | --- |
+| R1 | Load, preprocess, and explore the dataset. Use a 75% training and 25% test split. | Notebook sections on CSV integrity, cleaning, corpus counts, training lengths, and the frozen partition. |
+| R2 | Extract TF-IDF features and explain term importance. Examine vocabulary size and sample features. Visualize the TF-IDF matrix structure. | Observed vocabulary size, representative features, and a labeled matrix visualization with interpretation. |
+| R3 | Train a Multinomial Naive Bayes baseline on TF-IDF. | Fitted baseline and its held-out results. |
+| R4 | Use Truncated SVD to reduce approximately 500–5,000 TF-IDF features to 50–100 components. Visualize explained variance and explain latent semantic relationships. | Observed input and output dimensions, explained variance visualization, and interpretation of example latent relationships. |
+| R5 | Train Logistic Regression on SVD-reduced features and compare accuracy and speed against the baseline. | Held-out accuracy comparison and separate timings for model fit and preprocessing and transformation. |
+| R6 | Standardize TF-IDF before applying PCA. Use the same number of PCA and SVD components and compare explained variance curves. | Train-fitted standardization, equal component counts, and labeled curves. Explain that standardization changes the variance being measured. |
+| R7 | Train Logistic Regression on PCA-reduced features and compare all three models. | Held-out metrics, training times, and written comparison across all three models. |
+| R8 | Visualize all three confusion matrices side by side. | Three annotated panels with labeled axes. |
+| E1 | Use `sklearn.metrics.confusion_matrix` for each model. Produce an individual annotated heatmap labeled **True Label** and **Predicted Label**. Include TN, FP, FN, and TP. | Three individual heatmaps and their counts. |
+| E2 | Calculate accuracy, precision, recall, and F1-score for each model. Explain correct classifications, both error types, and which class is harder to predict. | Three sets of metrics and written interpretation tied to observed counts. |
+
+## Grading rubric
+
+| Criterion | Points | Evidence |
+| --- | ---: | --- |
+| Code quality | 12 | Readable, maintainable, reproducible Python and consistent evaluation across the three pipelines. |
+| Explanations, depth, and graphs | 12 | Markdown answers grounded in computed results and labeled, interpreted figures. |
+| Presentation | 6 | Clarity, organization, and delivery during the in-class presentation. The notebook, figures, and repository support the presentation. |
+| **Total** | **30** | |
+
+## Additional Group 2 technical standards
+
+The official task list and grading criteria are above. These team standards guide how Group 2 verifies and implements that work.
+
+- Write readable Python, use relative paths, and use `random_state=42` wherever an operation accepts and needs a random seed.
+- Use review text as the sole predictive input. Use label values as the target and hotel, source, fold (if available), and sentiment only for audit or split design.
+- Check for missing or blank text, exact and normalized review duplicates, and conflicting targets before partitioning. Preserve negations and other meaningful language. Review any stop-word policy before using it.
+- Use the frozen hotel-disjoint partition with 15 training hotels and 5 test hotels across all models. Fit the vocabulary, IDF, scaling, SVD, PCA, and classifiers on training data only. If cross-validation is used, group by hotel and fit learned preprocessing inside each training fold. Evaluate on the frozen test set after all settings are agreed.
+- Keep complete TF-IDF matrices sparse except for standardized PCA where needed. A small labeled slice can be made dense for the TF-IDF heatmap. Keep both Logistic Regression configurations identical and use the same component count for SVD and PCA.
+- Report classifier training time separately from preprocessing and feature transformations. Use measured results in the final markdown analysis and cite the dataset and original papers. Record group contributions only when verified.
+- Explain collection bias and generalization limits. Verify dataset licensing before any raw data commit. Keep student IDs out of public repository files unless explicitly authorized. Keep the deliverable focused on the notebook and specified artifacts.
+
+## Group 2 implementation decisions
+
+- Verify the approved CSV by SHA-256 and validate its schema and value domains. Use Unicode NFKC, case folding, and collapsed whitespace for duplicate matching. Keep the first occurrence in CSV order and preserve its original row ID and text. Cleaning removed four repetitions, leaving 1,596 reviews.
+- The notebook selected 15 training hotels with 1,197 reviews and five test hotels with 399 reviews by enumerating eligible hotel combinations and using seed 42. Both partitions cover all four categories. Hotel, row ID, and exact and normalized text overlap are zero.
+- Phase 2 uses training-fitted L2-normalized TF-IDF over lowercase unigrams, with straight and curly apostrophes retained inside contractions, no stop list, minimum document frequency of two, and a feature cap of 5,000. The corrected tokenizer yields 4,454 terms and sparse matrices of 1,197 × 4,454 for training and 399 × 4,454 for testing.
+- For later phases, start with a proposed 100 components for both SVD and PCA if supported by the relevant training matrix. The proposed common Logistic Regression settings are `solver="lbfgs"`, `C=1.0`, and `max_iter=1000`, pending contributor agreement.
+- Use a consistent truthful/deceptive class order, a shared color scale for the comparison panels, and deceptive (1) as the positive class. Use each class's recall to explain which is harder to predict.
+- Use the papers and the observed source-by-label counts to discuss collection bias. The deceptive class comes from Mechanical Turk and the truthful class from review websites in this corpus. An evaluation within Chicago does not establish performance on other markets, sources, or naturally occurring fake reviews. [Ott et al. (2011)](https://aclanthology.org/P11-1032/) · [Ott et al. (2013)](https://aclanthology.org/N13-1053/)
+
+## Completion checklist
+
+### Phase 1
+
+- [x] P1. Inspected the branch, status, tracked files, and remote configuration.
+- [x] P2. Created the local virtual environment, verified Python and dependency imports, and passed `pip check`. Recorded the direct dependency versions in `requirements.txt`.
+- [x] P3. Confirmed that the relocated CSV matches its original SHA-256. Checked the ignore rules for the raw dataset, environment, caches, checkpoints, secrets, and generated exports.
+- [x] P4. Verified the upstream corpus license and recorded the source and Kaggle metadata status below.
+- [x] P5. Documented the project scope, rubric, participant names, dataset sources, and setup commands.
+- [x] P6. Executed and saved all six code cells with the schema, data-quality checks, category and hotel counts, and split feasibility.
+- [x] ChatGPT independently inspected the six published Phase 1 files and saved outputs at `866a5eb2229782fa5cef1880e2b462add9ed280f`. The static code review passed.
+- [ ] Independent execution against the approved CSV and teammate sign-off.
+
+### Phase 2 — Ubaid Ullah
+
+- [x] R1. Verify CSV integrity, clean normalized duplicates, and validate target values and retained original row IDs.
+- [x] R1. Compare raw and cleaned counts, audit collection bias, and describe training review lengths with tables and labeled plots.
+- [x] R1. Freeze the exact 75/25 hotel-disjoint split and verify all partition and overlap assertions.
+- [x] R2. Fit TF-IDF on training text, transform both partitions, and report vocabulary, matrix structure, sparse statistics, feature examples, and timings.
+- [x] Address the Phase 2 static review finding by correcting curly-apostrophe tokenization and rerunning the assertions.
+- [ ] Final independent verification, teammate reproduction and sign-off, and integration before the baseline handover.
+
+### Final deliverables
+
+- [ ] D1 (R1–R8, E1–E2). Fully executed Jupyter notebook with saved outputs and a verified 75/25 split.
+- [ ] D2 (E1). Three individual annotated confusion matrix visualizations, each with labeled axes and TP, TN, FP, and FN.
+- [ ] D3 (R8). Side-by-side confusion matrix comparison.
+- [ ] D4 (R1–R8, E1–E2). Written Markdown analysis answering the required questions using computed results.
+- [ ] D5 (R5, R7, E2). Model comparison chart covering accuracy, precision, recall, and F1-score. Report classifier fit times separately from transform times.
+- [ ] D6. Submission README with the final execution instructions and participant names.
+- [ ] D7. Accessible GitHub repository containing the reviewed submission.
+
+## Dataset license evidence
+
+The publisher's v1.4 archive includes a `LICENSE` file specifying Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported. The Kaggle CSV is a separate distribution. The authors' archive verifies the upstream license, while Kaggle-specific license metadata remains unverified. Keep the raw CSV local and review applicable license terms before redistribution. [Original corpus archive](https://myleott.com/op_spam_v1.4.zip) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)
