@@ -49,7 +49,7 @@ The official task list and grading criteria are above. These team standards guid
 - Verify the approved CSV by SHA-256 and validate its schema and value domains. Use Unicode NFKC, case folding, and collapsed whitespace for duplicate matching. Keep the first occurrence in CSV order and preserve its original row ID and text. Cleaning removed four repetitions, leaving 1,596 reviews.
 - The notebook selected 15 training hotels with 1,197 reviews and five test hotels with 399 reviews by enumerating eligible hotel combinations and using seed 42. Both partitions cover all four categories. Hotel, row ID, and exact and normalized text overlap are zero.
 - Phase 2 uses training-fitted L2-normalized TF-IDF over lowercase unigrams, with straight and curly apostrophes retained inside contractions, no stop list, minimum document frequency of two, and a feature cap of 5,000. The corrected tokenizer yields 4,454 terms and sparse matrices of 1,197 × 4,454 for training and 399 × 4,454 for testing.
-- For later phases, start with a proposed 100 components for both SVD and PCA if supported by the relevant training matrix. The proposed common Logistic Regression settings are `solver="lbfgs"`, `C=1.0`, and `max_iter=1000`, pending contributor agreement.
+- Sukhchain reported the group’s confirmed settings on December 7, 2026. Use Multinomial Naive Bayes with `alpha=1.0` and `fit_prior=True`, Truncated SVD and PCA with `n_components=100` and `random_state=42`, and `StandardScaler` before PCA. Both reduced pipelines use Logistic Regression with `solver="lbfgs"`, `C=1.0`, and `max_iter=1000`. Follow the [configuration agreement](../TEAM_PLAN.md#final-model-configuration-agreement) for remaining defaults, training-only fitting, and documenting technical deviations independently of held-out scores.
 - Use a consistent truthful/deceptive class order, a shared color scale for the comparison panels, and deceptive (1) as the positive class. Use each class's recall to explain which is harder to predict.
 - Use the papers and the observed source-by-label counts to discuss collection bias. The deceptive class comes from Mechanical Turk and the truthful class from review websites in this corpus. An evaluation within Chicago does not establish performance on other markets, sources, or naturally occurring fake reviews. [Ott et al. (2011)](https://aclanthology.org/P11-1032/) · [Ott et al. (2013)](https://aclanthology.org/N13-1053/)
 
@@ -64,7 +64,7 @@ The official task list and grading criteria are above. These team standards guid
 - [x] P5. Documented the project scope, rubric, participant names, dataset sources, and setup commands.
 - [x] P6. Executed and saved all six code cells with the schema, data-quality checks, category and hotel counts, and split feasibility.
 - [x] ChatGPT independently inspected the six published Phase 1 files and saved outputs at `866a5eb2229782fa5cef1880e2b462add9ed280f`. The static code review passed.
-- [ ] Independent execution against the approved CSV and teammate sign-off.
+- [x] Sukhchain reported successful independent execution against the approved CSV and approved Ubaid’s work. [PR #1](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/1)
 
 ### Phase 2 — Ubaid Ullah
 
@@ -73,7 +73,19 @@ The official task list and grading criteria are above. These team standards guid
 - [x] R1. Freeze the exact 75/25 hotel-disjoint split and verify all partition and overlap assertions.
 - [x] R2. Fit TF-IDF on training text, transform both partitions, and report vocabulary, matrix structure, sparse statistics, feature examples, and timings.
 - [x] Address the Phase 2 static review finding by correcting curly-apostrophe tokenization and rerunning the assertions.
-- [ ] Final independent verification, teammate reproduction and sign-off, and integration before the baseline handover.
+- [x] Teammate reproduction, approval, and integration before the baseline handover. PR #1 merged into `main` at `7b4311c777dd311df3dc52b4e2f265676eaf3f2c`. [PR #1](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/1)
+
+### Sukhchain Singh — baseline and evaluation
+
+| Requirement or deliverable | Verified coverage | Remaining group work |
+| --- | --- | --- |
+| R3 | Completed Multinomial Naive Bayes baseline and final held-out results on 399 reviews. | Independent teammate reproduction, PR approval, and merge for Sukhchain's contribution. |
+| E1 | Completed the Naive Bayes confusion matrix and reusable annotated plotting function. | Evaluate and plot both reduced models. |
+| E2 | Completed Naive Bayes metrics, per-class metrics, and interpretation of correct predictions and both error types. | Report and interpret the two reduced models. |
+| R5 | Baseline accuracy and separate classifier timing measurements are available. | Fit and evaluate SVD with Logistic Regression and compare accuracy and speed. |
+| D2 | One of three individual annotated confusion matrices is complete. | Create the SVD and PCA confusion matrices. |
+| D4 | Baseline analysis, grouped-validation comparison, and scientific limitations are complete. | Complete reduced-model analysis and final interpretation. |
+| D5 | Baseline numeric metrics and classifier timings are available. | Build the final metrics chart and compare classifier fit and transformation times. |
 
 ### Final deliverables
 
