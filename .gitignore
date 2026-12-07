@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local project data and generated exports
+/data/
+/deceptive-opinion.csv
+/artifacts/
+/outputs/
+/Fake_Hotel_Review_Detection.html
+/Fake_Hotel_Review_Detection.nbconvert.ipynb
+
+# Local credentials and machine files
+.env.*
+!.env.example
+secrets.toml
+credentials.json
+kaggle.json
+*.pem
+*.key
+.DS_Store
+Thumbs.db
