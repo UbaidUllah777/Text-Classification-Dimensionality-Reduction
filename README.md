@@ -4,26 +4,46 @@ Conestoga College · Group 2 · Text Classification with Dimensionality Reductio
 
 **Group members** — Ubaid Ullah, Sukhchain Singh, Ved Vishal Patel, and Koushik Balne.
 
-The project will use hotel review text to predict whether a review is truthful (0) or deceptive (1). The three planned classifiers will use the same held-out documents so their accuracy, precision, recall, F1, confusion matrices, and classifier training times can be compared directly.
+The project will use hotel review text to predict whether a review is truthful (0) or deceptive (1). All three classifiers will use the same held-out documents so their accuracy, precision, recall, F1, confusion matrices, and classifier training times can be compared directly.
 
-| Planned model | Features |
-| --- | --- |
-| Multinomial Naive Bayes | Sparse TF-IDF |
-| Logistic Regression | TF-IDF reduced with Truncated SVD |
-| Logistic Regression | Standardized TF-IDF reduced with PCA |
+| Model | Features | Status |
+| --- | --- | --- |
+| Multinomial Naive Bayes | Sparse TF-IDF | Implemented and evaluated on the assigned branch |
+| Logistic Regression | TF-IDF reduced with Truncated SVD | Pending |
+| Logistic Regression | Standardized TF-IDF reduced with PCA | Pending |
 
-## Phase 2 status
+## Project status
 
-The [notebook](Fake_Hotel_Review_Detection.ipynb) contains the raw audit, cleaning, the frozen hotel-disjoint split, training review-length analysis, and sparse TF-IDF features. The [requirements checklist](docs/PROJECT_REQUIREMENTS.md) maps the evidence to the official tasks. The [team plan](TEAM_PLAN.md) lists the selected hotels, exact settings, and baseline handover.
+Ubaid Ullah completed the dataset audit, cleaning, exploratory analysis, frozen hotel-disjoint split, and training-fitted TF-IDF. Sukhchain Singh reported a successful independent notebook run against the approved CSV in the approving review for PR #1. The work was merged into `main` at `7b4311c777dd311df3dc52b4e2f265676eaf3f2c`. [PR #1](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/1)
 
-| Phase 2 result | Verified count |
-| --- | --- |
-| Reviews after cleaning | 1,596 total, with 796 truthful and 800 deceptive |
-| Training partition | 1,197 reviews across 15 hotels, with 597 truthful and 600 deceptive |
-| Test partition | 399 reviews across five hotels, with 199 truthful and 200 deceptive |
-| Sparse TF-IDF | 4,454 training vocabulary terms, with matrices of 1,197 × 4,454 and 399 × 4,454 |
+On `sukhchain/naive-bayes`, Sukhchain completed the Multinomial Naive Bayes baseline, reusable evaluation and confusion matrix helpers, five-fold training-only grouped cross-validation, final held-out baseline evaluation, and error and limitations analysis. Independent teammate reproduction, PR approval, and merge of this contribution are pending. The SVD and PCA models and the final three-model comparisons are pending.
 
-ChatGPT's independent Phase 1 static review passed. The Phase 2 static review passed the audit, split, training-only TF-IDF methodology, and figures. It identified a contraction-tokenization bug. The notebook now uses an explicit Unicode escape for curly apostrophes and verifies that question marks separate words. The figures and results were regenerated locally. Final review of the correction, teammate reproduction and sign-off, and integration are pending.
+The [notebook](Fake_Hotel_Review_Detection.ipynb) contains the implementation and saved outputs. See the [requirements checklist](docs/PROJECT_REQUIREMENTS.md) for coverage and the [team plan](TEAM_PLAN.md) for the frozen split, confirmed settings, and Ved's technical handover.
+
+## Multinomial Naive Bayes baseline
+
+| Input or result | Published value |
+| --- | ---: |
+| Training-fitted TF-IDF features | 4,454 |
+| Training reviews | 1,197 |
+| Held-out reviews | 399 |
+| Correct predictions | 335 |
+| Incorrect predictions | 64 |
+| True negatives (TN) | 146 |
+| False positives (FP) | 53 |
+| False negatives (FN) | 11 |
+| True positives (TP) | 189 |
+| Classifier fit | 0.025437 s |
+| Classifier prediction | 0.000704 s |
+
+| Metric | Final held-out test | Pooled training-only grouped validation |
+| --- | ---: | ---: |
+| Accuracy | 83.96% | 85.21% |
+| Precision | 78.10% | 80.79% |
+| Recall | 94.50% | 92.50% |
+| F1-score | 85.52% | 86.25% |
+
+The cleaned corpus contains 1,596 reviews, with 796 truthful and 800 deceptive. The frozen training split contains 1,197 reviews across 15 hotels, with 597 truthful and 600 deceptive. The final test contains 399 reviews from five held-out hotels, with 199 truthful and 200 deceptive. The pooled validation column uses out-of-fold predictions from five hotel-grouped folds within the training partition. Deceptive reviews (1) are the positive class. The published fit and prediction times are machine-dependent and exclude preprocessing. Truthful recall was 73.37%, with 53 truthful reviews flagged as deceptive. Deceptive recall was 94.50%, with 11 deceptive reviews missed.
 
 ## Dataset
 
@@ -35,7 +55,7 @@ The CSV identifies all deceptive reviews as Mechanical Turk submissions and all 
 
 ## Run the notebook
 
-1. Open a terminal at the repository root. The verified setup uses Python 3.13.7 on Windows. Create the virtual environment and install the pinned dependencies.
+1. Open a terminal at the repository root. The verified setup uses Python 3.13.7 on Windows. Choose either a virtual environment or Conda and install the pinned dependencies.
 
    **Windows PowerShell**
 
@@ -53,6 +73,18 @@ The CSV identifies all deceptive reviews as Mechanical Turk submissions and all 
    .venv/bin/python -m pip check
    ```
 
+   **Conda option**
+
+   With Conda installed, create the environment if it is absent. If `hotel_reviews` already exists, activate it and verify its Python version and package pins.
+
+   ```bash
+   conda create -n hotel_reviews python=3.13.7 pip
+   conda activate hotel_reviews
+   python --version
+   python -m pip install -r requirements.txt
+   python -m pip check
+   ```
+
 2. Create a `data` directory in the repository root. On Kaggle, select **Download** and sign in if prompted. Open the downloaded archive and extract `deceptive-opinion.csv` into `data`. If the download is unavailable, use the group's approved copy. The notebook reads `data/deceptive-opinion.csv` relative to the repository root. [Kaggle download page](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus)
 
 3. From the repository root, compute the CSV's SHA-256 and compare it with the audited value in the [team plan](TEAM_PLAN.md#dataset-and-environment-setup). The notebook also verifies the checksum before loading the CSV.
@@ -63,7 +95,7 @@ The CSV identifies all deceptive reviews as Mechanical Turk submissions and all 
    | macOS | `shasum -a 256 data/deceptive-opinion.csv` |
    | Linux | `sha256sum data/deceptive-opinion.csv` |
 
-4. Execute all cells and save the outputs to `Fake_Hotel_Review_Detection.ipynb`.
+4. To reproduce the saved results, execute all cells from the repository root. The commands below update the notebook outputs. For a separate verification copy, omit `--inplace` and pass an output directory outside the repository.
 
    **Windows PowerShell**
 
@@ -75,6 +107,12 @@ The CSV identifies all deceptive reviews as Mechanical Turk submissions and all 
 
    ```bash
    .venv/bin/python -m nbconvert --to notebook --execute --inplace Fake_Hotel_Review_Detection.ipynb
+   ```
+
+   **Active Conda environment**
+
+   ```bash
+   python -m nbconvert --to notebook --execute --inplace Fake_Hotel_Review_Detection.ipynb
    ```
 
 ## Research references
