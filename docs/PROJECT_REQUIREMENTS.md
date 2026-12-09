@@ -77,15 +77,22 @@ The official task list and grading criteria are above. These team standards guid
 
 ### Sukhchain Singh — baseline and evaluation
 
-| Requirement or deliverable | Verified coverage | Remaining group work |
+Ubaid Ullah independently reproduced and approved Sukhchain Singh's Naive Bayes contribution on December 9, 2026, at reviewed commit `abce49d80203b11ca98af7bdc924688091648dd8`. It merged into `main` the same day at `39ab2a1944d436a2db1c7e2ae2ac066ca6cddc5b`. [PR #2](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/2)
+
+Sukhchain completed R3 and the baseline portions of E1, E2, D2, D4, and D5. The independent review reproduced all 30 baseline code cells, seven figures, both checksums, and the published Naive Bayes predictions and metrics.
+
+### Ved Vishal Patel — SVD and Logistic Regression
+
+| Requirement or deliverable | Evidence on Ved's branch | Remaining group work |
 | --- | --- | --- |
-| R3 | Completed Multinomial Naive Bayes baseline and final held-out results on 399 reviews. | Independent teammate reproduction, PR approval, and merge for Sukhchain's contribution. |
-| E1 | Completed the Naive Bayes confusion matrix and reusable annotated plotting function. | Evaluate and plot both reduced models. |
-| E2 | Completed Naive Bayes metrics, per-class metrics, and interpretation of correct predictions and both error types. | Report and interpret the two reduced models. |
-| R5 | Baseline accuracy and separate classifier timing measurements are available. | Fit and evaluate SVD with Logistic Regression and compare accuracy and speed. |
-| D2 | One of three individual annotated confusion matrices is complete. | Create the SVD and PCA confusion matrices. |
-| D4 | Baseline analysis, grouped-validation comparison, and scientific limitations are complete. | Complete reduced-model analysis and final interpretation. |
-| D5 | Baseline numeric metrics and classifier timings are available. | Build the final metrics chart and compare classifier fit and transformation times. |
+| R4 | Training-only Truncated SVD projects 4,454 sparse TF-IDF features onto 100 components. The notebook includes individual and cumulative variance curves (32.34% cumulative at 100) and signed-term analysis. | Compare the SVD and standardized PCA curves and discuss their different inputs. |
+| R5 | Fixed Logistic Regression on SVD achieved 82.46% held-out accuracy versus 83.96% for Naive Bayes. Separate classifier, preparation, and inference timings are saved. | Integrate PCA in the final comparison. |
+| E1, D2 | SVD's labeled, annotated confusion matrix is `[[168, 31], [39, 161]]`. Two of three individual heatmaps are complete. | Add PCA's individual heatmap. D3's shared-scale figure is pending. |
+| E2, D4 | The notebook verifies all four metrics against the confusion matrix and explains false positives, false negatives, class recall, variance, timing, and scope. Five training-only folds yielded pooled counts `[[514, 83], [124, 476]]`. | Interpret PCA and synthesize the three models' results and limitations. |
+| D5 | The two-model table and chart show accuracy, precision, recall, F1, and differences in percentage points. Timing tables separate classifier times from feature preparation and transformation. | Add PCA to the final metrics and timings comparison. |
+| D6 | The README names the group, documents setup and execution, and records the SVD and baseline results. | Update the submission README with final PCA and three-model evidence. |
+
+The saved notebook ran in a fresh Python 3.13.7 kernel with pinned dependencies and contains 38 executed code cells and 10 figures. The approved dataset and partition digests and prior Naive Bayes results matched. Teammate reproduction and approval of Ved's contribution are pending.
 
 ### Final deliverables
 

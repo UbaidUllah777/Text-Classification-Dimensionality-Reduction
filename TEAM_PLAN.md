@@ -31,8 +31,8 @@ The [official requirements and deliverables](docs/PROJECT_REQUIREMENTS.md) defin
 | --- | --- | --- |
 | 1 | **Phase 1 review.** ChatGPT inspected the published code and saved outputs. | The later independent teammate execution and approval are recorded in PR #1. |
 | 2 | **Ubaid — data preparation and TF-IDF.** Cleaning, EDA, the frozen hotel-disjoint split, and shared TF-IDF are complete. | Sukhchain reported successful independent reproduction. PR #1 was approved and merged into `main`. |
-| 3 | **Sukhchain — baseline and evaluation.** The baseline, shared evaluation and plotting, grouped validation, and final held-out analysis are complete on the assigned branch. | Independent teammate reproduction, PR approval, and merge are pending. |
-| 4 | **Ved — Truncated SVD and Logistic Regression.** Produce the variance and semantic analyses and prepare the baseline comparison. | Starts from approved `main` after Sukhchain's merge. Follow the confirmed settings and technical handover below. |
+| 3 | **Sukhchain — baseline and evaluation.** Completed the baseline, reusable evaluation and plotting, grouped validation, and held-out analysis. | Ubaid reproduced and approved the work. PR #2 merged on December 9, 2026. |
+| 4 | **Ved — Truncated SVD and Logistic Regression.** Completed the variance and signed-term analyses, held-out comparison, and grouped validation. | Teammate reproduction, approval, and merge are pending. |
 | 5 | **Koushik — standardized PCA and comparison.** Complete the PCA pipeline and assemble the variance, metrics, timing, and confusion matrix comparisons. | Starts from `main` after Ved's handover. Reuse the shared split, evaluation interface, and approved Logistic Regression configuration. |
 | 6 | **All members — final verification and presentation.** Run the complete notebook from a fresh kernel, verify the final results and access, and rehearse. | Each contributor verifies their own interpretation. A teammate checks the complete run and accessible submission. |
 
@@ -66,9 +66,9 @@ The five live GitHub branches are `main` and the four contributor branches liste
 
 ### Ved Vishal Patel
 
-- [ ] Fit Truncated SVD on training TF-IDF, transform both partitions, and report the input size and component count. Plot explained variance and use representative terms to explain latent relationships (R4).
-- [ ] Fit and evaluate Logistic Regression with the shared evaluation interface. Record classifier fit and transformation times separately. Compare accuracy and speed against the baseline (R5, E1–E2).
-- [ ] Document the SVD component count, Logistic Regression settings, and variance outputs for Koushik's handover (R4–R6).
+- [x] Fit Truncated SVD on training TF-IDF, transform both partitions, and report the input size and component count. Plot explained variance and use representative terms to explain latent relationships (R4).
+- [x] Fit and evaluate Logistic Regression with the shared evaluation interface. Record classifier fit and transformation times separately. Compare accuracy and speed against the baseline (R5, E1–E2).
+- [x] Document the SVD component count, Logistic Regression settings, and variance outputs for Koushik's handover (R4–R6).
 
 ### Koushik Balne
 
@@ -146,11 +146,11 @@ Remaining estimator parameters retain the defaults of the pinned dependency vers
 
 ### Handover to Sukhchain
 
-Ubaid's contribution entered `main` via PR #1. Sukhchain reported independent reproduction against the approved CSV in the approving review. Sukhchain then verified the frozen split and TF-IDF handover and completed the baseline, shared evaluation, grouped validation, and held-out analysis on `sukhchain/naive-bayes`. A teammate still needs to reproduce and review Sukhchain's contribution before it enters `main`. [PR #1](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/1)
+Ubaid's contribution entered `main` via PR #1. Sukhchain reported independent reproduction against the approved CSV in the approving review. Sukhchain then verified the frozen split and TF-IDF handover and completed the baseline, shared evaluation, grouped validation, and held-out analysis on `sukhchain/naive-bayes`. Ubaid Ullah independently reproduced and approved Sukhchain Singh's Naive Bayes contribution on December 9, 2026, at reviewed commit `abce49d80203b11ca98af7bdc924688091648dd8`. It merged into `main` the same day at `39ab2a1944d436a2db1c7e2ae2ac066ca6cddc5b`. [PR #2](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/2) [PR #1](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/1)
 
 ### Technical handover to Ved Vishal Patel
 
-Start from approved `main` after Sukhchain's contribution has been reviewed and merged. Use the existing shared notebook state.
+Ved started from the approved PR #2 merge on `main` and reused the shared notebook state.
 
 | Variables | Meaning and expected dimensions |
 | --- | --- |
@@ -170,6 +170,22 @@ Start from approved `main` after Sukhchain's contribution has been reviewed and 
 - Record SVD fitting and training and test transformation times separately from classifier fit and prediction. Measure all classifiers under comparable execution conditions. Keep held-out performance out of model selection. Document and justify any necessary technical deviation independently of test performance.
 - For semantic analysis, inspect the component loadings in `components_` alongside `feature_names`. Use representative terms and their signed weights to support each interpretation, acknowledging ambiguity when a component mixes themes.
 
+### Technical handover to Koushik Balne
+
+Use the approved CSV and frozen hotel-disjoint split. The 1,197 training rows across 15 hotels and 399 test rows across five hotels follow `train_indices` and `test_indices`. Reuse `X_train_text`, `X_test_text`, `y_train`, and `y_test` in those orders. The row-assignment digest is `9e0f942a07fde71ec024733ea5a4942e8d80fccc4a21c9f02ccf90df2f9f5147`.
+
+| Item | Reuse in the PCA and final comparison sections |
+| --- | --- |
+| Shared TF-IDF | `tfidf_vectorizer` and `feature_names` define the column order for sparse `X_train_tfidf` (1,197 × 4,454) and `X_test_tfidf` (399 × 4,454). |
+| SVD | `svd_model` uses `TruncatedSVD(n_components=100, random_state=42)`. `X_train_svd` and `X_test_svd` contain the 100 component scores. `svd_explained_variance_ratio` holds individual ratios and `svd_cumulative_variance` holds their running sum. |
+| Classifiers and results | Reuse `nb_model`, `y_pred_nb`, and `nb_results` for Naive Bayes, and `lr_svd_model`, `y_pred_svd`, and `svd_results` for SVD Logistic Regression. The pooled training-only grouped results are in `nb_cv_oof_results` and `svd_cv_pooled_results`. |
+| Shared evaluation | Use `evaluate_model()` and `plot_confusion_matrix()`. Class order is truthful (0), then deceptive (1), with deceptive as positive. Matrices use true labels on rows and predicted labels on columns, in TN/FP and FN/TP order. |
+| Timing | Reuse `tfidf_fit_seconds`, `tfidf_train_transform_seconds`, and `tfidf_test_transform_seconds`. Count each once per pipeline. Report classifier fit and predict separately. Include reducer fit and training transform in preparation and its test transform in held-out inference. Count standardization in the corresponding PCA stages. The SVD fit timing includes projection work performed internally by scikit-learn. |
+
+Fit `StandardScaler` exclusively on training TF-IDF, then apply the same scaler to both partitions. Use a suitable dense representation for centered standardization. Fit `PCA(n_components=100, random_state=42)` on standardized training data only and transform both partitions with it. Use `LogisticRegression(solver="lbfgs", C=1.0, max_iter=1000)` on the reduced training rows and evaluate on the same 399 held-out rows. The SVD variance curve describes sparse uncentered TF-IDF. The PCA curve will describe centered, standardized TF-IDF, so their percentages summarize differently preprocessed inputs.
+
+Remaining work includes the PCA evaluation and individual confusion matrix, the shared-scale three-model confusion matrix figure, the three-model metrics and timing comparison, the SVD/PCA variance comparison, and the final synthesis and submission documentation. All deceptive reviews came from Mechanical Turk and all truthful reviews came from web sources. The models may learn collection-source differences, which limits conclusions about naturally occurring deceptive reviews and other hotels, markets, platforms, and time periods.
+
 ## Dataset and environment setup
 
 Follow the [README setup commands](README.md#run-the-notebook) from the repository root. The published baseline was verified in the `hotel_reviews` Conda environment on Windows with Python 3.13.7 and the pinned [requirements](requirements.txt). The README also documents a local `.venv` option. Install the pins, run `pip check`, and execute with the selected environment’s Python.
@@ -184,7 +200,8 @@ Before handing over work, each contributor adds or updates their entry with the 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-07 | Codex (assisted Phase 1 preparation) | Prepared the review branch, team plan, and dataset download and checksum instructions. | None for this preparation entry. | `ubaid/data-tfidf` | `866a5eb2229782fa5cef1880e2b462add9ed280f` | [PR #1](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/1) | Local notebook reproduction and `pip check` passed. ChatGPT's independent static review of the published files passed. | Anonymous Kaggle download returned HTTP 404. Kaggle-specific license metadata remains unverified. |
 | 2026-12-07 | Ubaid Ullah's assignment (Codex-assisted implementation) | Verified CSV, cleaned the dataset, froze and audited the split, performed EDA, and produced sparse TF-IDF and its handover. | Handover to Sukhchain completed. | `ubaid/data-tfidf` | Implementation `d226978048eedcef0abb2081ff1b31b877660fae`, tokenizer fix `fb4f2b8`, merge `7b4311c777dd311df3dc52b4e2f265676eaf3f2c` | [PR #1](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/1) | ChatGPT’s static review identified the tokenizer issue. Sukhchain reported independent execution against the approved CSV in the approving review. | Collection source and deception label are associated. Timings are machine-dependent. |
-| 2026-12-07 | Sukhchain Singh (Git author Sukhchain Aulakh) | Completed R3 and the Naive Bayes portions of E1–E2, D2 and D4. Prepared baseline metrics and timing inputs for R5 and D5, reusable evaluation and plotting, and Ved's handover. | Independent teammate reproduction, PR approval, and merge. | `sukhchain/naive-bayes` | `bc764dec0d1332a890e029c1151f4949cd459f24`, `096da50c480ddc84472d9657c264bb8c12c9bd0e`, `91fd82210d93baf3602530b8e541d35ba4485d1f`, `29cbd20d90d5abd540e13fd40d5c3084b915bc08` | Pending | Phase 5 fresh-kernel run passed all 30 code cells. ChatGPT separately inspected published code and saved outputs. Held-out accuracy was 83.96% with 335 correct of 399. | Collection-source confounding limits generalization. Published classifier fit (0.025437 s) and prediction (0.000704 s) are machine-dependent. |
+| 2026-12-07 | Sukhchain Singh (Git author Sukhchain Aulakh) | Completed R3 and the Naive Bayes portions of E1–E2, D2 and D4. Prepared baseline metrics and timing inputs for R5 and D5, reusable evaluation and plotting, and Ved's handover. | Baseline handover complete. | `sukhchain/naive-bayes` | `bc764dec0d1332a890e029c1151f4949cd459f24`, `096da50c480ddc84472d9657c264bb8c12c9bd0e`, `91fd82210d93baf3602530b8e541d35ba4485d1f`, `29cbd20d90d5abd540e13fd40d5c3084b915bc08` | [PR #2](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/2) | Phase 5 fresh-kernel run passed all 30 code cells. ChatGPT separately inspected published code and saved outputs. Held-out accuracy was 83.96% with 335 correct of 399. | Collection-source confounding limits generalization. |
+| 2026-12-09 | Ved Vishal Patel (Git author `ved3185`) | Completed R4, R5, the SVD portions of E1–E2 and D2, D4–D6, and the Koushik handover. | Teammate reproduction and approval, PCA, and final three-model comparisons. | `ved/svd-logistic-regression` | Base `39ab2a1944d436a2db1c7e2ae2ac066ca6cddc5b` | Pending | Fresh Python 3.13.7 run passed 38 code cells and saved 10 figures. Both checksums and baseline results matched. SVD held-out accuracy was 82.46%. All five grouped folds converged. | Collection-source confounding remains. |
 
 ### Optional ChatGPT references
 

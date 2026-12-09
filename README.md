@@ -8,17 +8,19 @@ The project will use hotel review text to predict whether a review is truthful (
 
 | Model | Features | Status |
 | --- | --- | --- |
-| Multinomial Naive Bayes | Sparse TF-IDF | Implemented and evaluated on the assigned branch |
-| Logistic Regression | TF-IDF reduced with Truncated SVD | Pending |
+| Multinomial Naive Bayes | Sparse TF-IDF | Approved and merged via PR #2 |
+| Logistic Regression | TF-IDF reduced with Truncated SVD | Implemented and verified on Ved's branch. Teammate review pending. |
 | Logistic Regression | Standardized TF-IDF reduced with PCA | Pending |
 
 ## Project status
 
 Ubaid Ullah completed the dataset audit, cleaning, exploratory analysis, frozen hotel-disjoint split, and training-fitted TF-IDF. Sukhchain Singh reported a successful independent notebook run against the approved CSV in the approving review for PR #1. The work was merged into `main` at `7b4311c777dd311df3dc52b4e2f265676eaf3f2c`. [PR #1](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/1)
 
-On `sukhchain/naive-bayes`, Sukhchain completed the Multinomial Naive Bayes baseline, reusable evaluation and confusion matrix helpers, five-fold training-only grouped cross-validation, final held-out baseline evaluation, and error and limitations analysis. Independent teammate reproduction, PR approval, and merge of this contribution are pending. The SVD and PCA models and the final three-model comparisons are pending.
+Ubaid Ullah independently reproduced and approved Sukhchain Singh's Naive Bayes contribution on December 9, 2026, at reviewed commit `abce49d80203b11ca98af7bdc924688091648dd8`. It merged into `main` the same day at `39ab2a1944d436a2db1c7e2ae2ac066ca6cddc5b`. [PR #2](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/2)
 
-The [notebook](Fake_Hotel_Review_Detection.ipynb) contains the implementation and saved outputs. See the [requirements checklist](docs/PROJECT_REQUIREMENTS.md) for coverage and the [team plan](TEAM_PLAN.md) for the frozen split, confirmed settings, and Ved's technical handover.
+Ved Vishal Patel completed training-only Truncated SVD, the held-out Logistic Regression evaluation, and a five-fold training-only grouped validation check. Teammate reproduction and approval of Ved's work are pending. Koushik's standardized PCA pipeline and the final three-model comparisons are pending.
+
+The [notebook](Fake_Hotel_Review_Detection.ipynb) contains the implementation and saved outputs. See the [requirements checklist](docs/PROJECT_REQUIREMENTS.md) for coverage and the [team plan](TEAM_PLAN.md) for the frozen split, confirmed settings, and the technical handovers.
 
 ## Multinomial Naive Bayes baseline
 
@@ -33,8 +35,6 @@ The [notebook](Fake_Hotel_Review_Detection.ipynb) contains the implementation an
 | False positives (FP) | 53 |
 | False negatives (FN) | 11 |
 | True positives (TP) | 189 |
-| Classifier fit | 0.025437 s |
-| Classifier prediction | 0.000704 s |
 
 | Metric | Final held-out test | Pooled training-only grouped validation |
 | --- | ---: | ---: |
@@ -43,7 +43,30 @@ The [notebook](Fake_Hotel_Review_Detection.ipynb) contains the implementation an
 | Recall | 94.50% | 92.50% |
 | F1-score | 85.52% | 86.25% |
 
-The cleaned corpus contains 1,596 reviews, with 796 truthful and 800 deceptive. The frozen training split contains 1,197 reviews across 15 hotels, with 597 truthful and 600 deceptive. The final test contains 399 reviews from five held-out hotels, with 199 truthful and 200 deceptive. The pooled validation column uses out-of-fold predictions from five hotel-grouped folds within the training partition. Deceptive reviews (1) are the positive class. The published fit and prediction times are machine-dependent and exclude preprocessing. Truthful recall was 73.37%, with 53 truthful reviews flagged as deceptive. Deceptive recall was 94.50%, with 11 deceptive reviews missed.
+The cleaned corpus contains 1,596 reviews, with 796 truthful and 800 deceptive. The frozen training split contains 1,197 reviews across 15 hotels, with 597 truthful and 600 deceptive. The final test contains 399 reviews from five held-out hotels, with 199 truthful and 200 deceptive. The pooled validation column uses out-of-fold predictions from five hotel-grouped folds within the training partition. Deceptive reviews (1) are the positive class. Truthful recall was 73.37%, with 53 truthful reviews flagged as deceptive. Deceptive recall was 94.50%, with 11 deceptive reviews missed.
+
+## Truncated SVD and Logistic Regression
+
+The training-fitted SVD reduces 4,454 TF-IDF features to 100 component scores, a 97.75% reduction in feature count. The components retain 32.34% of training TF-IDF variance. The notebook includes the individual and cumulative variance curves and interprets selected signed word weights.
+
+| Held-out metric | Naive Bayes | SVD + Logistic Regression | SVD minus baseline |
+| --- | ---: | ---: | ---: |
+| Accuracy | 83.96% | 82.46% | −1.50 pp |
+| Precision | 78.10% | 83.85% | +5.75 pp |
+| Recall | 94.50% | 80.50% | −14.00 pp |
+| F1 | 85.52% | 82.14% | −3.38 pp |
+| Correct / incorrect | 335 / 64 | 329 / 70 | |
+
+The SVD confusion matrix was `[[168, 31], [39, 161]]`. False positives fell from 53 to 31 and false negatives rose from 11 to 39. Deceptive reviews had lower recall (80.50%) than truthful reviews (84.42%). Five training-only hotel-grouped folds yielded the pooled matrix `[[514, 83], [124, 476]]` and 82.71% accuracy.
+
+| Stage in the saved run | Naive Bayes | SVD + Logistic Regression |
+| --- | ---: | ---: |
+| Classifier fit | 0.038006 s | 0.005899 s |
+| Classifier prediction | 0.000464 s | 0.000689 s |
+| Total training | 0.281766 s | 0.514684 s |
+| Total held-out inference | 0.038618 s | 0.042400 s |
+
+Total training includes one TF-IDF fit and training transform per pipeline, plus SVD fit and training transform for the reduced pipeline. Held-out inference includes one TF-IDF test transform per pipeline and the SVD test transform for the reduced pipeline. Timings are machine-dependent. The comparison changes both the feature representation and classifier.
 
 ## Dataset
 
