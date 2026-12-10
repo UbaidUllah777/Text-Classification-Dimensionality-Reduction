@@ -31,7 +31,7 @@ The notebook implementation for R1-R8 and E1-E2 is implemented and verified. Pha
 | --- | --- |
 | Implemented and verified | R1-R8, E1-E2, and notebook deliverables D1-D5. |
 | Implemented and independently reviewed | Phase 5B documentation updates, including D6 (README). |
-| Still pending | D7 final GitHub integration/review/access checks and the project presentation. These are Phase 6 work. |
+| Still pending | Ubaid's independent runtime review and approval of Koushik's PR #4 contribution, final merge/access checks, and the project presentation. |
 
 
 ## Grading rubric
@@ -103,7 +103,7 @@ Sukhchain completed R3 and the baseline portions of E1, E2, D2, D4, and D5. The 
 | D5 | The SVD contribution includes a two-model comparison and timing analysis. | Extended to all three models and verified. |
 | D6 | Earlier README covered setup and baseline/SVD results. | Updated for PCA, all final results, and limitations; Phase 5B documentation is approved. |
 
-At the SVD handover, the then-current notebook version ran in a fresh Python 3.13.7 kernel with pinned dependencies and contained 38 executed code cells and 10 figures. The approved dataset and partition digests and prior Naive Bayes results matched. Independent teammate reproduction and approval of Ved's SVD contribution remain pending.
+At the SVD handover, the then-current notebook version ran in a fresh Python 3.13.7 kernel with pinned dependencies and contained 38 executed code cells and 10 figures. Ubaid subsequently independently reviewed and approved Ved's contribution in [PR #3](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/3), reviewing commit `5af85e5ce1c224aa6ea8bf9f6f12458a9f0c5dd6`. The recorded review reproduced the 38 code cells and 10 figures, both checksums and the prior Naive Bayes/SVD predictions and metrics, SVD variance and signed loadings, and all five grouped-validation folds, with no execution errors or convergence warnings. PR #3 merged into `main` at `3f435e8b5f171cfe61a2a798d5bcb0fa67ec94c0`.
 
 ### Koushik Balne - PCA and final comparison
 
@@ -129,7 +129,7 @@ README, team plan, and this requirements checklist were updated from the reviewe
 | D6 | Submission README with execution instructions and participant names. | Implemented, verified, and approved in Phase 5B. |
 | D7 | Accessible GitHub repository containing the reviewed submission. | Still pending; final PR/review/merge and repository access checks are Phase 6 work. |
 
-The in-class presentation remains pending. No presentation delivery, final GitHub integration, pull-request review, or merge is marked complete for the current branch.
+Koushik's implementation commit `bb0ba606d60bf6d6546247ae27cc1a23a40bd626` is the head of [PR #4](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/4). It is awaiting Ubaid's independent runtime review and has not yet been approved or merged. Final repository access checks and the in-class presentation also remain pending.
 
 
 ## Dataset license evidence

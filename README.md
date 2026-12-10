@@ -106,11 +106,13 @@ py -3.13 -m venv .venv-py313
 
 Use Python 3.13.7 for the environment. If the launcher selects a different 3.13 release, create the environment with the path to the verified 3.13.7 interpreter.
 
-Download the professor-approved CSV from the [Kaggle dataset page](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus), then place `deceptive-opinion.csv` in `data/`. Verify the file before running:
+The data originates from the Deceptive Opinion Spam Corpus by Ott and colleagues; this project uses the professor-approved CSV distributed through the [Kaggle dataset page](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus). Sign in to Kaggle if prompted, download the approved CSV, and place it at `data/deceptive-opinion.csv`. Verify the file before running:
 
 ```powershell
 Get-FileHash -Algorithm SHA256 data\deceptive-opinion.csv
 ```
+
+The expected SHA-256 is `e98f9f9497fb9e056b7f5870b2fd551e706dcca8de3fd8269f9f1f0de71e3a77`. Do not continue if the hash differs. If Kaggle access or download is unavailable, contact Group 2 or the instructor to arrange a direct handover of the group's approved copy through an appropriate private course channel. The group retains that copy locally at `data/deceptive-opinion.csv`; it is ignored by Git and is not publicly downloadable. After receiving a copy, place it at the path above and verify its hash. The raw CSV is not committed here.
 
 Start Jupyter from the repository root so the notebook's relative dataset path resolves:
 
@@ -119,6 +121,8 @@ Start Jupyter from the repository root so the notebook's relative dataset path r
 ```
 
 Open `Fake_Hotel_Review_Detection.ipynb`, select **Python 3.13.7 - Group 2 MLP**, then choose **Restart Kernel and Run All Cells**. This updates the notebook's saved outputs. The notebook verifies the CSV and frozen partition checksums during execution.
+
+The completed implementation is on the [`koushik/pca-logistic-regression` branch](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/tree/koushik/pca-logistic-regression) in [PR #4](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/4). It is awaiting Ubaid's independent runtime review; this status does not indicate approval or merge.
 
 ## References
 
