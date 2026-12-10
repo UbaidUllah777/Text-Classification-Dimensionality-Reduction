@@ -129,7 +129,7 @@ README, team plan, and this requirements checklist were updated from the reviewe
 | D6 | Submission README with execution instructions and participant names. | Implemented, verified, and approved in Phase 5B. |
 | D7 | Accessible GitHub repository containing the reviewed submission. | Still pending; final PR/review/merge and repository access checks are Phase 6 work. |
 
-Koushik's implementation commit `bb0ba606d60bf6d6546247ae27cc1a23a40bd626` is the head of [PR #4](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/4). It is awaiting Ubaid's independent runtime review and has not yet been approved or merged. Final repository access checks and the in-class presentation also remain pending.
+Koushik's implementation was first published at commit `bb0ba606d60bf6d6546247ae27cc1a23a40bd626`; Phase 6C corrections were pushed in commit `2bf10fcebac9c2b80d616863a37d5d33e96bdaa9` to [PR #4](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/4). Ubaid's independent runtime review remains pending, and the contribution has not yet been approved or merged. Final repository access checks and the in-class presentation also remain pending.
 
 
 ## Dataset license evidence
