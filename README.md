@@ -1,144 +1,132 @@
 # Fake Hotel Review Detection Using TF-IDF, SVD and PCA
 
-Conestoga College · Group 2 · Text Classification with Dimensionality Reduction
+Conestoga College | Group 2 | Text Classification with Dimensionality Reduction
 
-**Group members** — Ubaid Ullah, Sukhchain Singh, Ved Vishal Patel, and Koushik Balne.
+**Team members:** Ubaid Ullah, Sukhchain Singh, Ved Vishal Patel, and Koushik Balne.
 
-The project will use hotel review text to predict whether a review is truthful (0) or deceptive (1). All three classifiers will use the same held-out documents so their accuracy, precision, recall, F1, confusion matrices, and classifier training times can be compared directly.
+## Project overview
 
-| Model | Features | Status |
-| --- | --- | --- |
-| Multinomial Naive Bayes | Sparse TF-IDF | Approved and merged via PR #2 |
-| Logistic Regression | TF-IDF reduced with Truncated SVD | Implemented and verified on Ved's branch. Teammate review pending. |
-| Logistic Regression | Standardized TF-IDF reduced with PCA | Pending |
+This project classifies hotel-review text as truthful (`0`) or deceptive (`1`). It compares three pipelines on the same frozen, hotel-disjoint test set:
 
-## Project status
+- Multinomial Naive Bayes using sparse TF-IDF features.
+- TruncatedSVD reducing TF-IDF to 100 components, followed by Logistic Regression.
+- StandardScaler and 100-component PCA applied to TF-IDF, followed by Logistic Regression.
 
-Ubaid Ullah completed the dataset audit, cleaning, exploratory analysis, frozen hotel-disjoint split, and training-fitted TF-IDF. Sukhchain Singh reported a successful independent notebook run against the approved CSV in the approving review for PR #1. The work was merged into `main` at `7b4311c777dd311df3dc52b4e2f265676eaf3f2c`. [PR #1](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/1)
+The notebook includes model evaluation, confusion matrices, feature and variance analysis, timing measurements, and five-fold hotel-grouped validation. Deceptive (`1`) is the positive class for precision, recall, and F1.
 
-Ubaid Ullah independently reproduced and approved Sukhchain Singh's Naive Bayes contribution on December 9, 2026, at reviewed commit `abce49d80203b11ca98af7bdc924688091648dd8`. It merged into `main` the same day at `39ab2a1944d436a2db1c7e2ae2ac066ca6cddc5b`. [PR #2](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/2)
+## Dataset and split
 
-Ved Vishal Patel completed training-only Truncated SVD, the held-out Logistic Regression evaluation, and a five-fold training-only grouped validation check. Teammate reproduction and approval of Ved's work are pending. Koushik's standardized PCA pipeline and the final three-model comparisons are pending.
+The project uses the Deceptive Opinion Spam Corpus: 1,600 reviews of 20 Chicago hotels in the raw CSV. The notebook removes four repeated occurrences, leaving **1,596 reviews**. Truthful reviews are labeled `0`; deceptive reviews are labeled `1`.
 
-The [notebook](Fake_Hotel_Review_Detection.ipynb) contains the implementation and saved outputs. See the [requirements checklist](docs/PROJECT_REQUIREMENTS.md) for coverage and the [team plan](TEAM_PLAN.md) for the frozen split, confirmed settings, and the technical handovers.
+The frozen split assigns 15 hotels and 1,197 reviews to training and five separate hotels and 399 reviews to the held-out test set. The split preserves all four label/sentiment categories. TF-IDF vocabulary and IDF are fitted on training text only; test data is transformed using the fitted vectorizer.
 
-## Multinomial Naive Bayes baseline
+The approved local CSV belongs at `data/deceptive-opinion.csv`. It is excluded from Git. Its approved SHA-256 is:
 
-| Input or result | Published value |
-| --- | ---: |
-| Training-fitted TF-IDF features | 4,454 |
-| Training reviews | 1,197 |
-| Held-out reviews | 399 |
-| Correct predictions | 335 |
-| Incorrect predictions | 64 |
-| True negatives (TN) | 146 |
-| False positives (FP) | 53 |
-| False negatives (FN) | 11 |
-| True positives (TP) | 189 |
+```text
+e98f9f9497fb9e056b7f5870b2fd551e706dcca8de3fd8269f9f1f0de71e3a77
+```
 
-| Metric | Final held-out test | Pooled training-only grouped validation |
-| --- | ---: | ---: |
-| Accuracy | 83.96% | 85.21% |
-| Precision | 78.10% | 80.79% |
-| Recall | 94.50% | 92.50% |
-| F1-score | 85.52% | 86.25% |
+## Methodology
 
-The cleaned corpus contains 1,596 reviews, with 796 truthful and 800 deceptive. The frozen training split contains 1,197 reviews across 15 hotels, with 597 truthful and 600 deceptive. The final test contains 399 reviews from five held-out hotels, with 199 truthful and 200 deceptive. The pooled validation column uses out-of-fold predictions from five hotel-grouped folds within the training partition. Deceptive reviews (1) are the positive class. Truthful recall was 73.37%, with 53 truthful reviews flagged as deceptive. Deceptive recall was 94.50%, with 11 deceptive reviews missed.
+1. Audit the CSV, remove repeated text occurrences using normalized text keys, and preserve original row IDs and text.
+2. Freeze a 75/25 hotel-disjoint training/test partition.
+3. Fit lowercase unigram TF-IDF on training reviews. The vocabulary contains 4,454 features.
+4. Fit Multinomial Naive Bayes on the sparse training features.
+5. Fit TruncatedSVD on training TF-IDF, transform both partitions, and fit Logistic Regression on the 100-dimensional training representation.
+6. Fit StandardScaler on training TF-IDF, apply those training statistics to both partitions, fit 100-component PCA on standardized training data, and fit Logistic Regression on the PCA scores.
+7. Evaluate all three models on the same 399 held-out reviews. Separately, use five-fold `GroupKFold` validation across the 15 training hotels. Each fold fits its own vectorizer and learned preprocessing on fitting rows only; pooled scores use the 1,197 out-of-fold predictions.
 
-## Truncated SVD and Logistic Regression
+Both reduced-feature Logistic Regression models use `solver="lbfgs"`, `C=1.0`, and `max_iter=1000`. PCA uses `random_state=42`. See the [notebook](Fake_Hotel_Review_Detection.ipynb) and [requirements checklist](docs/PROJECT_REQUIREMENTS.md) for implementation details.
 
-The training-fitted SVD reduces 4,454 TF-IDF features to 100 component scores, a 97.75% reduction in feature count. The components retain 32.34% of training TF-IDF variance. The notebook includes the individual and cumulative variance curves and interprets selected signed word weights.
+## Held-out results
 
-| Held-out metric | Naive Bayes | SVD + Logistic Regression | SVD minus baseline |
-| --- | ---: | ---: | ---: |
-| Accuracy | 83.96% | 82.46% | −1.50 pp |
-| Precision | 78.10% | 83.85% | +5.75 pp |
-| Recall | 94.50% | 80.50% | −14.00 pp |
-| F1 | 85.52% | 82.14% | −3.38 pp |
-| Correct / incorrect | 335 / 64 | 329 / 70 | |
+All metrics below are from the same frozen 399-review test set.
 
-The SVD confusion matrix was `[[168, 31], [39, 161]]`. False positives fell from 53 to 31 and false negatives rose from 11 to 39. Deceptive reviews had lower recall (80.50%) than truthful reviews (84.42%). Five training-only hotel-grouped folds yielded the pooled matrix `[[514, 83], [124, 476]]` and 82.71% accuracy.
+| Model | Accuracy | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Naive Bayes | 83.96% | 78.10% | 94.50% | 85.52% |
+| SVD + Logistic Regression | 82.46% | 83.85% | 80.50% | 82.14% |
+| PCA + Logistic Regression | 81.95% | 84.04% | 79.00% | 81.44% |
 
-| Stage in the saved run | Naive Bayes | SVD + Logistic Regression |
-| --- | ---: | ---: |
-| Classifier fit | 0.038006 s | 0.005899 s |
-| Classifier prediction | 0.000464 s | 0.000689 s |
-| Total training | 0.281766 s | 0.514684 s |
-| Total held-out inference | 0.038618 s | 0.042400 s |
+The held-out confusion matrices, in `[[TN, FP], [FN, TP]]` order, are:
 
-Total training includes one TF-IDF fit and training transform per pipeline, plus SVD fit and training transform for the reduced pipeline. Held-out inference includes one TF-IDF test transform per pipeline and the SVD test transform for the reduced pipeline. Timings are machine-dependent. The comparison changes both the feature representation and classifier.
+| Model | Confusion matrix |
+| --- | --- |
+| Naive Bayes | `[[146, 53], [11, 189]]` |
+| SVD + Logistic Regression | `[[168, 31], [39, 161]]` |
+| PCA + Logistic Regression | `[[169, 30], [42, 158]]` |
 
-## Dataset
+Naive Bayes has the highest held-out accuracy, recall, and F1. PCA has the highest precision, narrowly above SVD. Naive Bayes detects more deceptive reviews but produces more false positives. PCA has the fewest false positives, while missing more deceptive reviews than either other model.
 
-The professor-approved Deceptive Opinion Spam Corpus contains 1,600 reviews across 20 Chicago hotels, with 400 reviews in each combination of deception label and sentiment. The local CSV belongs at `data/deceptive-opinion.csv`. The `data/` directory is ignored by Git. [Kaggle dataset](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus)
+## Hotel-grouped validation
 
-The authors' original v1.4 archive includes a license file specifying Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported. The raw CSV is kept local. [Original corpus archive](https://myleott.com/op_spam_v1.4.zip) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)
+These are **pooled out-of-fold results on the 1,197 training reviews**, not held-out test scores. The five folds hold out hotel groups from the training partition and fit preprocessing within each fitting fold.
 
-The CSV identifies all deceptive reviews as Mechanical Turk submissions and all truthful reviews as web reviews. The models may learn differences in writing style tied to how reviews were collected. A hotel-level holdout can test transfer to other hotels in the sample, while performance on other cities, platforms, time periods, or naturally occurring deceptive reviews remains unknown. [Ott et al. (2011)](https://aclanthology.org/P11-1032/) · [Ott et al. (2013)](https://aclanthology.org/N13-1053/)
+| Model | Accuracy | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Naive Bayes | 85.21% | 80.79% | 92.50% | 86.25% |
+| SVD + Logistic Regression | 82.71% | 85.15% | 79.33% | 82.14% |
+| PCA + Logistic Regression | 80.12% | 83.77% | 74.83% | 79.05% |
 
-## Run the notebook
+PCA's grouped-validation accuracy, recall, and F1 are lower than both alternatives. Its precision is between SVD and Naive Bayes. Grouped validation adds evidence about transfer among hotels in this corpus; it is a separate estimate from evaluation on the frozen held-out set.
 
-1. Open a terminal at the repository root. The verified setup uses Python 3.13.7 on Windows. Choose either a virtual environment or Conda and install the pinned dependencies.
+## Explained variance
 
-   **Windows PowerShell**
+At 100 components, PCA retained 18.80% cumulative explained variance and TruncatedSVD retained 32.34%. PCA was fitted to centered, standardized TF-IDF; TruncatedSVD was fitted to the original sparse, uncentered TF-IDF. These percentages describe differently preprocessed inputs and should not be treated as directly equivalent. Neither method uses class labels to choose components, so explained variance alone does not determine classification performance.
 
-   ```powershell
-   py -3.13 -m venv .venv
-   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-   .\.venv\Scripts\python.exe -m pip check
-   ```
+## Limitations
 
-   **macOS or Linux**
+The corpus links deceptive reviews to Mechanical Turk and truthful reviews to review websites. Models may learn collection-source writing patterns as well as patterns associated with deception. Hotel-disjoint evaluation measures transfer within this Chicago corpus; it does not establish generalization to other cities, markets, platforms, time periods, or naturally occurring deceptive reviews. These results do not establish production readiness. Timing measurements depend on the machine and execution environment.
 
-   ```bash
-   python3.13 -m venv .venv
-   .venv/bin/python -m pip install -r requirements.txt
-   .venv/bin/python -m pip check
-   ```
+## Repository structure
 
-   **Conda option**
+```text
+.
+|-- Fake_Hotel_Review_Detection.ipynb
+|-- README.md
+|-- TEAM_PLAN.md
+|-- requirements.txt
+|-- data/
+|   `-- deceptive-opinion.csv       # approved local file; ignored by Git
+`-- docs/
+    `-- PROJECT_REQUIREMENTS.md
+```
 
-   With Conda installed, create the environment if it is absent. If `hotel_reviews` already exists, activate it and verify its Python version and package pins.
+## Set up and run
 
-   ```bash
-   conda create -n hotel_reviews python=3.13.7 pip
-   conda activate hotel_reviews
-   python --version
-   python -m pip install -r requirements.txt
-   python -m pip check
-   ```
+The verified environment uses **Python 3.13.7** on Windows. From the repository root, create the environment and install the pinned dependencies:
 
-2. Create a `data` directory in the repository root. On Kaggle, select **Download** and sign in if prompted. Open the downloaded archive and extract `deceptive-opinion.csv` into `data`. If the download is unavailable, use the group's approved copy. The notebook reads `data/deceptive-opinion.csv` relative to the repository root. [Kaggle download page](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus)
+```powershell
+py -3.13 --version
+py -3.13 -m venv .venv-py313
+.\.venv-py313\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv-py313\Scripts\python.exe -m pip check
+.\.venv-py313\Scripts\python.exe -m ipykernel install --user --name group2-mlp-py313 --display-name "Python 3.13.7 - Group 2 MLP"
+```
 
-3. From the repository root, compute the CSV's SHA-256 and compare it with the audited value in the [team plan](TEAM_PLAN.md#dataset-and-environment-setup). The notebook also verifies the checksum before loading the CSV.
+Use Python 3.13.7 for the environment. If the launcher selects a different 3.13 release, create the environment with the path to the verified 3.13.7 interpreter.
 
-   | System | Command |
-   | --- | --- |
-   | Windows PowerShell | `Get-FileHash -Algorithm SHA256 data/deceptive-opinion.csv` |
-   | macOS | `shasum -a 256 data/deceptive-opinion.csv` |
-   | Linux | `sha256sum data/deceptive-opinion.csv` |
+The data originates from the Deceptive Opinion Spam Corpus by Ott and colleagues; this project uses the professor-approved CSV distributed through the [Kaggle dataset page](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus). Sign in to Kaggle if prompted, download the approved CSV, and place it at `data/deceptive-opinion.csv`. Verify the file before running:
 
-4. To reproduce the saved results, execute all cells from the repository root. The commands below update the notebook outputs. For a separate verification copy, omit `--inplace` and pass an output directory outside the repository.
+```powershell
+Get-FileHash -Algorithm SHA256 data\deceptive-opinion.csv
+```
 
-   **Windows PowerShell**
+The expected SHA-256 is `e98f9f9497fb9e056b7f5870b2fd551e706dcca8de3fd8269f9f1f0de71e3a77`. Do not continue if the hash differs. If Kaggle access or download is unavailable, contact Group 2 or the instructor to arrange a direct handover of the group's approved copy through an appropriate private course channel. The group retains that copy locally at `data/deceptive-opinion.csv`; it is ignored by Git and is not publicly downloadable. After receiving a copy, place it at the path above and verify its hash. The raw CSV is not committed here.
 
-   ```powershell
-   .\.venv\Scripts\python.exe -m nbconvert --to notebook --execute --inplace Fake_Hotel_Review_Detection.ipynb
-   ```
+Start Jupyter from the repository root so the notebook's relative dataset path resolves:
 
-   **macOS or Linux**
+```powershell
+.\.venv-py313\Scripts\python.exe -m jupyter notebook
+```
 
-   ```bash
-   .venv/bin/python -m nbconvert --to notebook --execute --inplace Fake_Hotel_Review_Detection.ipynb
-   ```
+Open `Fake_Hotel_Review_Detection.ipynb`, select **Python 3.13.7 - Group 2 MLP**, then choose **Restart Kernel and Run All Cells**. This updates the notebook's saved outputs. The notebook verifies the CSV and frozen partition checksums during execution.
 
-   **Active Conda environment**
+The completed implementation is on the [`koushik/pca-logistic-regression` branch](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/tree/koushik/pca-logistic-regression) in [PR #4](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/4). It is awaiting Ubaid's independent runtime review; this status does not indicate approval or merge.
 
-   ```bash
-   python -m nbconvert --to notebook --execute --inplace Fake_Hotel_Review_Detection.ipynb
-   ```
+## References
 
-## Research references
-
-- Myle Ott, Yejin Choi, Claire Cardie, and Jeffrey T. Hancock (2011). [Finding Deceptive Opinion Spam by Any Stretch of the Imagination](https://aclanthology.org/P11-1032/)
-- Myle Ott, Claire Cardie, and Jeffrey T. Hancock (2013). [Negative Deceptive Opinion Spam](https://aclanthology.org/N13-1053/)
+- [Deceptive Opinion Spam Corpus on Kaggle](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus)
+- Ott, Choi, Cardie, and Hancock (2011), [Finding Deceptive Opinion Spam by Any Stretch of the Imagination](https://aclanthology.org/P11-1032/)
+- Ott, Cardie, and Hancock (2013), [Negative Deceptive Opinion Spam](https://aclanthology.org/N13-1053/)
+- The authors' original corpus archive includes a CC BY-NC-SA 3.0 license file. Kaggle-specific license metadata has not been independently verified. See the [original archive](https://myleott.com/op_spam_v1.4.zip) and [license terms](https://creativecommons.org/licenses/by-nc-sa/3.0/).

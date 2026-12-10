@@ -10,18 +10,29 @@ The professor approved the Deceptive Opinion Spam Corpus with 1,600 documents in
 
 ## Official project requirements
 
-| ID | Requirement | Evidence needed for completion |
-| --- | --- | --- |
-| R1 | Load, preprocess, and explore the dataset. Use a 75% training and 25% test split. | Notebook sections on CSV integrity, cleaning, corpus counts, training lengths, and the frozen partition. |
-| R2 | Extract TF-IDF features and explain term importance. Examine vocabulary size and sample features. Visualize the TF-IDF matrix structure. | Observed vocabulary size, representative features, and a labeled matrix visualization with interpretation. |
-| R3 | Train a Multinomial Naive Bayes baseline on TF-IDF. | Fitted baseline and its held-out results. |
-| R4 | Use Truncated SVD to reduce approximately 500–5,000 TF-IDF features to 50–100 components. Visualize explained variance and explain latent semantic relationships. | Observed input and output dimensions, explained variance visualization, and interpretation of example latent relationships. |
-| R5 | Train Logistic Regression on SVD-reduced features and compare accuracy and speed against the baseline. | Held-out accuracy comparison and separate timings for model fit and preprocessing and transformation. |
-| R6 | Standardize TF-IDF before applying PCA. Use the same number of PCA and SVD components and compare explained variance curves. | Train-fitted standardization, equal component counts, and labeled curves. Explain that standardization changes the variance being measured. |
-| R7 | Train Logistic Regression on PCA-reduced features and compare all three models. | Held-out metrics, training times, and written comparison across all three models. |
-| R8 | Visualize all three confusion matrices side by side. | Three annotated panels with labeled axes. |
-| E1 | Use `sklearn.metrics.confusion_matrix` for each model. Produce an individual annotated heatmap labeled **True Label** and **Predicted Label**. Include TN, FP, FN, and TP. | Three individual heatmaps and their counts. |
-| E2 | Calculate accuracy, precision, recall, and F1-score for each model. Explain correct classifications, both error types, and which class is harder to predict. | Three sets of metrics and written interpretation tied to observed counts. |
+| ID | Requirement | Evidence needed for completion | Status |
+| --- | --- | --- | --- |
+| R1 | Load, preprocess, and explore the dataset. Use a 75% training and 25% test split. | Notebook sections on CSV integrity, cleaning, corpus counts, training lengths, and the frozen partition. | Implemented and verified |
+| R2 | Extract TF-IDF features and explain term importance. Examine vocabulary size and sample features. Visualize the TF-IDF matrix structure. | Observed vocabulary size, representative features, and a labeled matrix visualization with interpretation. | Implemented and verified |
+| R3 | Train a Multinomial Naive Bayes baseline on TF-IDF. | Fitted baseline and its held-out results. | Implemented and verified |
+| R4 | Use Truncated SVD to reduce approximately 500–5,000 TF-IDF features to 50–100 components. Visualize explained variance and explain latent semantic relationships. | Observed input and output dimensions, explained variance visualization, and interpretation of example latent relationships. | Implemented and verified |
+| R5 | Train Logistic Regression on SVD-reduced features and compare accuracy and speed against the baseline. | Held-out accuracy comparison and separate timings for model fit and preprocessing and transformation. | Implemented and verified |
+| R6 | Standardize TF-IDF before applying PCA. Use the same number of PCA and SVD components and compare explained variance curves. | Train-fitted standardization, equal component counts, and labeled curves. Explain that standardization changes the variance being measured. | Implemented and verified |
+| R7 | Train Logistic Regression on PCA-reduced features and compare all three models. | Held-out metrics, training times, and written comparison across all three models. | Implemented and verified |
+| R8 | Visualize all three confusion matrices side by side. | Three annotated panels with labeled axes. | Implemented and verified |
+| E1 | Use `sklearn.metrics.confusion_matrix` for each model. Produce an individual annotated heatmap labeled **True Label** and **Predicted Label**. Include TN, FP, FN, and TP. | Three individual heatmaps and their counts. | Implemented and verified |
+| E2 | Calculate accuracy, precision, recall, and F1-score for each model. Explain correct classifications, both error types, and which class is harder to predict. | Three sets of metrics and written interpretation tied to observed counts. | Implemented and verified |
+
+## Current completion status
+
+The notebook implementation for R1-R8 and E1-E2 is implemented and verified. Phases 1 through 5B received ChatGPT review and approval; the full notebook ran successfully on Python 3.13.7 with all 47 code cells executing and no errors.
+
+| Status | Items |
+| --- | --- |
+| Implemented and verified | R1-R8, E1-E2, and notebook deliverables D1-D5. |
+| Implemented and independently reviewed | Phase 5B documentation updates, including D6 (README). |
+| Still pending | Ubaid's independent runtime review and approval of Koushik's PR #4 contribution, final merge/access checks, and the project presentation. |
+
 
 ## Grading rubric
 
@@ -83,26 +94,43 @@ Sukhchain completed R3 and the baseline portions of E1, E2, D2, D4, and D5. The 
 
 ### Ved Vishal Patel — SVD and Logistic Regression
 
-| Requirement or deliverable | Evidence on Ved's branch | Remaining group work |
+| Requirement or deliverable | Evidence in the SVD contribution | Current project status |
 | --- | --- | --- |
-| R4 | Training-only Truncated SVD projects 4,454 sparse TF-IDF features onto 100 components. The notebook includes individual and cumulative variance curves (32.34% cumulative at 100) and signed-term analysis. | Compare the SVD and standardized PCA curves and discuss their different inputs. |
-| R5 | Fixed Logistic Regression on SVD achieved 82.46% held-out accuracy versus 83.96% for Naive Bayes. Separate classifier, preparation, and inference timings are saved. | Integrate PCA in the final comparison. |
-| E1, D2 | SVD's labeled, annotated confusion matrix is `[[168, 31], [39, 161]]`. Two of three individual heatmaps are complete. | Add PCA's individual heatmap. D3's shared-scale figure is pending. |
-| E2, D4 | The notebook verifies all four metrics against the confusion matrix and explains false positives, false negatives, class recall, variance, timing, and scope. Five training-only folds yielded pooled counts `[[514, 83], [124, 476]]`. | Interpret PCA and synthesize the three models' results and limitations. |
-| D5 | The two-model table and chart show accuracy, precision, recall, F1, and differences in percentage points. Timing tables separate classifier times from feature preparation and transformation. | Add PCA to the final metrics and timings comparison. |
-| D6 | The README names the group, documents setup and execution, and records the SVD and baseline results. | Update the submission README with final PCA and three-model evidence. |
+| R4 | Training-only Truncated SVD projects 4,454 sparse TF-IDF features onto 100 components; the notebook includes variance curves (32.34% cumulative at 100) and signed-term analysis. | Implemented and verified. |
+| R5 | Logistic Regression on SVD achieved 82.46% held-out accuracy. Classifier, preparation, and inference timings are reported separately. | Implemented and verified in the three-model comparison. |
+| E1, D2 | SVD has an annotated individual confusion matrix `[[168, 31], [39, 161]]`. | All three individual matrices are present and verified. |
+| E2, D4 | SVD metrics, errors, class recall, timing, scope, and five-fold pooled validation are reported. | Three-model analysis and final conclusions are complete. |
+| D5 | The SVD contribution includes a two-model comparison and timing analysis. | Extended to all three models and verified. |
+| D6 | Earlier README covered setup and baseline/SVD results. | Updated for PCA, all final results, and limitations; Phase 5B documentation is approved. |
 
-The saved notebook ran in a fresh Python 3.13.7 kernel with pinned dependencies and contains 38 executed code cells and 10 figures. The approved dataset and partition digests and prior Naive Bayes results matched. Teammate reproduction and approval of Ved's contribution are pending.
+At the SVD handover, the then-current notebook version ran in a fresh Python 3.13.7 kernel with pinned dependencies and contained 38 executed code cells and 10 figures. Ubaid subsequently independently reviewed and approved Ved's contribution in [PR #3](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/3), reviewing commit `5af85e5ce1c224aa6ea8bf9f6f12458a9f0c5dd6`. The recorded review reproduced the 38 code cells and 10 figures, both checksums and the prior Naive Bayes/SVD predictions and metrics, SVD variance and signed loadings, and all five grouped-validation folds, with no execution errors or convergence warnings. PR #3 merged into `main` at `3f435e8b5f171cfe61a2a798d5bcb0fa67ec94c0`.
+
+### Koushik Balne - PCA and final comparison
+
+- [x] StandardScaler is fitted on training TF-IDF only; PCA uses 100 components and `random_state=42`; Logistic Regression uses the agreed configuration. Held-out evaluation uses the frozen 399 reviews.
+- [x] Complete five-fold hotel-grouped PCA validation with fold-specific vectorizer, scaler, PCA, and classifier fits on training folds only. Pooled results use one out-of-fold prediction for each of the 1,197 training reviews.
+- [x] Complete the PCA/SVD variance comparison, three-model held-out and grouped comparison tables, model metrics chart, individual confusion matrices, and combined confusion-matrix figure.
+- [x] Complete the notebook's final analytical conclusion and collection-source/generalization limitations (Phases 4A/4B and 5A).
+
+### Phase 5B documentation status
+
+README, team plan, and this requirements checklist were updated from the reviewed notebook and received ChatGPT approval in Phase 5B. No GitHub PR, review, merge, or final repository integration is claimed for the current branch.
+
 
 ### Final deliverables
 
-- [ ] D1 (R1–R8, E1–E2). Fully executed Jupyter notebook with saved outputs and a verified 75/25 split.
-- [ ] D2 (E1). Three individual annotated confusion matrix visualizations, each with labeled axes and TP, TN, FP, and FN.
-- [ ] D3 (R8). Side-by-side confusion matrix comparison.
-- [ ] D4 (R1–R8, E1–E2). Written Markdown analysis answering the required questions using computed results.
-- [ ] D5 (R5, R7, E2). Model comparison chart covering accuracy, precision, recall, and F1-score. Report classifier fit times separately from transform times.
-- [ ] D6. Submission README with the final execution instructions and participant names.
-- [ ] D7. Accessible GitHub repository containing the reviewed submission.
+| ID | Deliverable | Status |
+| --- | --- | --- |
+| D1 | Fully executed Jupyter notebook with saved outputs and verified 75/25 split. | Implemented and verified; fresh Python 3.13.7 execution passed. |
+| D2 | Three individual annotated confusion matrices with labeled axes and TN, FP, FN, and TP. | Implemented and verified. |
+| D3 | Side-by-side three-model confusion-matrix comparison. | Implemented and verified. |
+| D4 | Written Markdown analysis answering requirements using computed results. | Implemented and verified in the notebook. |
+| D5 | Model comparison chart for accuracy, precision, recall, and F1; classifier fit time separate from transformation time. | Implemented and verified. |
+| D6 | Submission README with execution instructions and participant names. | Implemented, verified, and approved in Phase 5B. |
+| D7 | Accessible GitHub repository containing the reviewed submission. | Still pending; final PR/review/merge and repository access checks are Phase 6 work. |
+
+Koushik's implementation was first published at commit `bb0ba606d60bf6d6546247ae27cc1a23a40bd626`; Phase 6C corrections were pushed in commit `2bf10fcebac9c2b80d616863a37d5d33e96bdaa9` to [PR #4](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/4). Ubaid's independent runtime review remains pending, and the contribution has not yet been approved or merged. Final repository access checks and the in-class presentation also remain pending.
+
 
 ## Dataset license evidence
 
