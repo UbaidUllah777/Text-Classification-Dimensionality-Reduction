@@ -58,7 +58,7 @@ Technical implementation and independent review are complete. PRs #1 through #4 
 3. Before requesting a pull request review, rerun the affected cells, inspect the proposed files and saved outputs, and update the task checklist and handover log. Open the PR against `main` under the contributor's own account. Include the requirement IDs, test results, and any decisions still pending.
 4. A teammate other than the author reproduces the relevant checks and records the results in the PR. Resolve review feedback before approval. Record the actual commit SHA and PR link in the handover log when they become available. Merge only after approval, then hand over the approved `main` to the next contributor.
 
-The branch names above record original contributor assignments and historical work. The current working branch is `koushik/pca-logistic-regression`. Final integration of the completed notebook and documentation from this branch has not occurred and remains for Phase 6.
+The branch names above record the original contributor assignments and historical work. All four contributors' implementations have been independently reviewed, approved, and integrated into main through PRs #1–#4. Final submission polishing, presentation delivery, and course submission remain separate completion activities.
 
 ## Individual task checklists
 
