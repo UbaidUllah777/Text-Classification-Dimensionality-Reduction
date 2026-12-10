@@ -25,13 +25,14 @@ The professor approved the Deceptive Opinion Spam Corpus with 1,600 documents in
 
 ## Current completion status
 
-The notebook implementation for R1-R8 and E1-E2 is implemented and verified. Phases 1 through 5B received ChatGPT review and approval; the full notebook ran successfully on Python 3.13.7 with all 47 code cells executing and no errors.
+The notebook implementation for R1–R8 and E1–E2 is complete and independently verified. PRs #1 through #4 were approved and merged. The five live remote branches were verified at integrated commit `d388e55cdbcc2d5a35b8fd4c3db70bf27764a1e4`.
 
 | Status | Items |
 | --- | --- |
 | Implemented and verified | R1-R8, E1-E2, and notebook deliverables D1-D5. |
 | Implemented and independently reviewed | Phase 5B documentation updates, including D6 (README). |
-| Still pending | Ubaid's independent runtime review and approval of Koushik's PR #4 contribution, final merge/access checks, and the project presentation. |
+| Integrated and accessible | The reviewed technical implementation is on GitHub in `main` (D7). |
+| Still pending | Confirm the course submission format and required access, deliver the in-class presentation, and submit the project. |
 
 
 ## Grading rubric
@@ -114,7 +115,7 @@ At the SVD handover, the then-current notebook version ran in a fresh Python 3.1
 
 ### Phase 5B documentation status
 
-README, team plan, and this requirements checklist were updated from the reviewed notebook and received ChatGPT approval in Phase 5B. No GitHub PR, review, merge, or final repository integration is claimed for the current branch.
+The README, team plan, and this requirements checklist were updated from the reviewed notebook in Phase 5B. The independent runtime review, approval, and integration of the final contribution are recorded below.
 
 
 ### Final deliverables
@@ -127,9 +128,11 @@ README, team plan, and this requirements checklist were updated from the reviewe
 | D4 | Written Markdown analysis answering requirements using computed results. | Implemented and verified in the notebook. |
 | D5 | Model comparison chart for accuracy, precision, recall, and F1; classifier fit time separate from transformation time. | Implemented and verified. |
 | D6 | Submission README with execution instructions and participant names. | Implemented, verified, and approved in Phase 5B. |
-| D7 | Accessible GitHub repository containing the reviewed submission. | Still pending; final PR/review/merge and repository access checks are Phase 6 work. |
+| D7 | Accessible GitHub repository containing the reviewed submission. | Reviewed implementation merged and accessible on `main`. Confirm course-specific access and submission format before submitting. |
 
-Koushik's implementation was first published at commit `bb0ba606d60bf6d6546247ae27cc1a23a40bd626`; Phase 6C corrections were pushed in commit `2bf10fcebac9c2b80d616863a37d5d33e96bdaa9` to [PR #4](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/4). Ubaid's independent runtime review remains pending, and the contribution has not yet been approved or merged. Final repository access checks and the in-class presentation also remain pending.
+Koushik's implementation commit `bb0ba606d60bf6d6546247ae27cc1a23a40bd626` and correction commit `2bf10fcebac9c2b80d616863a37d5d33e96bdaa9` are part of PR #4. `UbaidUllah777` independently reproduced commit `94adc972b51f0c4c1d904631696e2e4111b8db30` and approved the PR. The merge commit is `d388e55cdbcc2d5a35b8fd4c3db70bf27764a1e4`. [PR #4](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/4)
+
+The independent runtime review matched Python 3.13.7 and all nine dependency pins. All 47 code cells and assertions in the 87-cell notebook passed, with zero execution errors and convergence warnings. All 15 figures reproduced byte for byte. Both checksums, all six confusion matrices, all three held-out prediction sets, and all three grouped-validation pipelines matched. [PR #4](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/4)
 
 
 ## Dataset license evidence

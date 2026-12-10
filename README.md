@@ -122,7 +122,7 @@ Start Jupyter from the repository root so the notebook's relative dataset path r
 
 Open `Fake_Hotel_Review_Detection.ipynb`, select **Python 3.13.7 - Group 2 MLP**, then choose **Restart Kernel and Run All Cells**. This updates the notebook's saved outputs. The notebook verifies the CSV and frozen partition checksums during execution.
 
-The completed implementation is on the [`koushik/pca-logistic-regression` branch](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/tree/koushik/pca-logistic-regression) in [PR #4](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/4). It is awaiting Ubaid's independent runtime review; this status does not indicate approval or merge.
+All four contributions were independently reviewed, approved, and merged. For Koushik's final contribution, `UbaidUllah777` independently reproduced commit `94adc972b51f0c4c1d904631696e2e4111b8db30` and approved PR #4. The approved integrated implementation is on `main` at `d388e55cdbcc2d5a35b8fd4c3db70bf27764a1e4`. The [team plan](TEAM_PLAN.md#koushiks-pca-review-and-integration-record) records the runtime evidence. Presentation delivery, final submission, and confirmation of the required submission format remain pending. [PR #4](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/4)
 
 ## References
 
