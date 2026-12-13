@@ -20,7 +20,7 @@ The project uses the Deceptive Opinion Spam Corpus: 1,600 reviews of 20 Chicago 
 
 The frozen split assigns 15 hotels and 1,197 reviews to training and five separate hotels and 399 reviews to the held-out test set. The split preserves all four label/sentiment categories. TF-IDF vocabulary and IDF are fitted on training text only; test data is transformed using the fitted vectorizer.
 
-The approved local CSV belongs at `data/deceptive-opinion.csv`. It is excluded from Git. Its approved SHA-256 is:
+The repository includes the exact approved Kaggle CSV at `data/deceptive-opinion.csv`. Its SHA-256 is:
 
 ```text
 e98f9f9497fb9e056b7f5870b2fd551e706dcca8de3fd8269f9f1f0de71e3a77
@@ -86,41 +86,51 @@ The corpus links deceptive reviews to Mechanical Turk and truthful reviews to re
 |-- README.md
 |-- TEAM_PLAN.md
 |-- requirements.txt
+|-- .gitignore
+|-- .gitattributes
 |-- data/
-|   `-- deceptive-opinion.csv       # approved local file; ignored by Git
+|   |-- deceptive-opinion.csv
+|   `-- LICENSE.md
 `-- docs/
     `-- PROJECT_REQUIREMENTS.md
 ```
 
 ## Set up and run
 
-The verified environment uses **Python 3.13.7** on Windows. From the repository root, create the environment and install the pinned dependencies:
+Clone the repository and open its root directory. These two commands work in PowerShell and Git Bash.
+
+```text
+git clone https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction.git
+cd Text-Classification-Dimensionality-Reduction
+```
+
+Use **Python 3.13.7**. In PowerShell, run the following.
 
 ```powershell
 py -3.13 --version
 py -3.13 -m venv .venv-py313
 .\.venv-py313\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv-py313\Scripts\python.exe -m pip check
-.\.venv-py313\Scripts\python.exe -m ipykernel install --user --name group2-mlp-py313 --display-name "Python 3.13.7 - Group 2 MLP"
-```
-
-Use Python 3.13.7 for the environment. If the launcher selects a different 3.13 release, create the environment with the path to the verified 3.13.7 interpreter.
-
-The data originates from the Deceptive Opinion Spam Corpus by Ott and colleagues; this project uses the professor-approved CSV distributed through the [Kaggle dataset page](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus). Sign in to Kaggle if prompted, download the approved CSV, and place it at `data/deceptive-opinion.csv`. Verify the file before running:
-
-```powershell
 Get-FileHash -Algorithm SHA256 data\deceptive-opinion.csv
-```
-
-The expected SHA-256 is `e98f9f9497fb9e056b7f5870b2fd551e706dcca8de3fd8269f9f1f0de71e3a77`. Do not continue if the hash differs. If Kaggle access or download is unavailable, contact Group 2 or the instructor to arrange a direct handover of the group's approved copy through an appropriate private course channel. The group retains that copy locally at `data/deceptive-opinion.csv`; it is ignored by Git and is not publicly downloadable. After receiving a copy, place it at the path above and verify its hash. The raw CSV is not committed here.
-
-Start Jupyter from the repository root so the notebook's relative dataset path resolves:
-
-```powershell
+.\.venv-py313\Scripts\python.exe -m ipykernel install --user --name group2-mlp-py313 --display-name "Python 3.13.7 - Group 2 MLP"
 .\.venv-py313\Scripts\python.exe -m jupyter notebook
 ```
 
-Open `Fake_Hotel_Review_Detection.ipynb`, select **Python 3.13.7 - Group 2 MLP**, then choose **Restart Kernel and Run All Cells**. This updates the notebook's saved outputs. The notebook verifies the CSV and frozen partition checksums during execution.
+The equivalent commands in Git Bash on Windows are:
+
+```bash
+py -3.13 --version
+py -3.13 -m venv .venv-py313
+./.venv-py313/Scripts/python.exe -m pip install -r requirements.txt
+./.venv-py313/Scripts/python.exe -m pip check
+sha256sum data/deceptive-opinion.csv
+./.venv-py313/Scripts/python.exe -m ipykernel install --user --name group2-mlp-py313 --display-name "Python 3.13.7 - Group 2 MLP"
+./.venv-py313/Scripts/python.exe -m jupyter notebook
+```
+
+If the launcher reports a different Python 3.13 patch release, use the path to the Python 3.13.7 interpreter to create the environment. Before running the notebook, verify that the reported CSV SHA-256 is `e98f9f9497fb9e056b7f5870b2fd551e706dcca8de3fd8269f9f1f0de71e3a77`. The included file requires no separate Kaggle download. To recover a missing file, restore it from the repository or download version 2 from Kaggle and check the same hash. [Kaggle dataset](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus)
+
+Start Jupyter from the repository root so the relative dataset path resolves. Open `Fake_Hotel_Review_Detection.ipynb`, select **Python 3.13.7 - Group 2 MLP**, and choose **Restart Kernel and Run All Cells**. The notebook verifies the CSV and frozen partition checksums during execution.
 
 All four contributions were independently reviewed, approved, and merged. For Koushik's final contribution, `UbaidUllah777` independently reproduced commit `94adc972b51f0c4c1d904631696e2e4111b8db30` and approved PR #4. The approved integrated implementation is on `main` at `d388e55cdbcc2d5a35b8fd4c3db70bf27764a1e4`. The [team plan](TEAM_PLAN.md#koushiks-pca-review-and-integration-record) records the runtime evidence. Presentation delivery, final submission, and confirmation of the required submission format remain pending. [PR #4](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/4)
 
@@ -129,4 +139,4 @@ All four contributions were independently reviewed, approved, and merged. For Ko
 - [Deceptive Opinion Spam Corpus on Kaggle](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus)
 - Ott, Choi, Cardie, and Hancock (2011), [Finding Deceptive Opinion Spam by Any Stretch of the Imagination](https://aclanthology.org/P11-1032/)
 - Ott, Cardie, and Hancock (2013), [Negative Deceptive Opinion Spam](https://aclanthology.org/N13-1053/)
-- The authors' original corpus archive includes a CC BY-NC-SA 3.0 license file. Kaggle-specific license metadata has not been independently verified. See the [original archive](https://myleott.com/op_spam_v1.4.zip) and [license terms](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+- The original corpus is licensed under CC BY-NC-SA 3.0 Unported. Kaggle lists the version 2 CSV under CC BY-NC-SA 4.0 International. The dataset notice records the provenance check, conversion details, and attribution. [Dataset license and attribution](data/LICENSE.md)
