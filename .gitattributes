@@ -1,0 +1,2 @@
+# Preserve the approved upstream bytes, including whitespace within CSV fields.
+/data/deceptive-opinion.csv -text -whitespace

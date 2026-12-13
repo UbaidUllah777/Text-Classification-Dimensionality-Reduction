@@ -212,7 +212,9 @@ The notebook analysis identifies the corpus source/label association and limits 
 
 Follow the [README setup commands](README.md#set-up-and-run) from the repository root. The final full-notebook verification used `.venv-py313`, Python 3.13.7, and the pinned [requirements](requirements.txt); `pip check` passed. The notebook uses the dedicated `group2-mlp-py313` kernel. The environment and kernel are local setup artifacts, not tracked project files.
 
-Select **Download** on Kaggle and extract `deceptive-opinion.csv` to `data/deceptive-opinion.csv`. Anonymous download checks returned HTTP 404 during review preparation. If the signed-in download is unavailable, use the group's approved copy. The audited CSV's SHA-256 is `e98f9f9497fb9e056b7f5870b2fd551e706dcca8de3fd8269f9f1f0de71e3a77`. Keep the raw CSV, virtual environment, credentials, and local generated files out of Git. Upstream licensing and Kaggle metadata status are documented with the official requirements. [Kaggle download page](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus)
+The proposed dataset reproducibility update includes the approved `data/deceptive-opinion.csv` so a checkout can run without a separate download. The audited CSV's SHA-256 is `e98f9f9497fb9e056b7f5870b2fd551e706dcca8de3fd8269f9f1f0de71e3a77`. A path-specific Git attribute preserves its original bytes. Virtual environments, credentials, other data files, and generated output stay local. The CSV was originally kept local while Kaggle's licensing metadata was unverified. The latest verification of the original corpus and Kaggle version 2 is recorded in the dataset notice. [Dataset license and attribution](data/LICENSE.md)
+
+The final notebook and documentation polish was merged through PR #5 at `ca8593510433e9e5a77da97492c95f96742e485b`. The dataset reproducibility update is based on that commit and is pending independent review and integration. [PR #5](https://github.com/UbaidUllah777/Text-Classification-Dimensionality-Reduction/pull/5)
 
 ## Handover log
 
